@@ -7,6 +7,11 @@
   var muted = false;
   var noiseBuffer = null;
 
+  // 暂停或恢复音频上下文时吸收浏览器拒绝，交互层无需等待声音设备。
+  function changeContextState(method) {
+    try { var pending = ctx[method](); if (pending && pending.catch) pending.catch(function () {}); } catch (err) { /* 音频授权或设备不可用时保持无声。 */ }
+  }
+  // 在非静音的用户手势中取得音频上下文，设备缺失时返回 null 表示本次无声。
   function ensureContext() {
     if (muted) return null;
     if (!ctx) {
@@ -19,11 +24,7 @@
       }
     }
     if (ctx && ctx.state === 'suspended') {
-      try {
-        ctx.resume();
-      } catch (err) {
-        // 忽略等待手势恢复
-      }
+      changeContextState('resume');
     }
     return ctx;
   }
@@ -56,6 +57,8 @@
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
+    // 短音结束即断开节点，连续开关灯不会保留已经播放完的音频链。
+    osc.onended = function () { osc.disconnect(); gain.disconnect(); };
     osc.start(now);
     osc.stop(now + duration + 0.02);
   }
@@ -78,6 +81,8 @@
     src.connect(filter);
     filter.connect(gain);
     gain.connect(audioCtx.destination);
+    // 噪声片段结束后释放滤波与增益连接。
+    src.onended = function () { src.disconnect(); filter.disconnect(); gain.disconnect(); };
     src.start(now);
     src.stop(now + duration + 0.02);
   }
@@ -85,11 +90,7 @@
   document.addEventListener('visibilitychange', function () {
     if (!ctx) return;
     if (document.hidden && ctx.state === 'running') {
-      try {
-        ctx.suspend();
-      } catch (err) {
-        // 忽略
-      }
+      changeContextState('suspend');
     }
   });
 
@@ -100,7 +101,7 @@
     setMuted: function (val) {
       muted = !!val;
       if (muted && ctx && ctx.state === 'running') {
-        try { ctx.suspend(); } catch (err) {}
+        changeContextState('suspend');
       }
     },
     isMuted: function () {

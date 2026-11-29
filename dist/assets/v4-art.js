@@ -1,0 +1,15 @@
+(function(){
+ 'use strict';var app=window.StickerRoom,M=app.HD2DModel,C=app.V4Content,T=app.HD2DTextures;
+ var baseWall=T.wall,baseFloor=T.floor;
+ // 墙纸颜色与纹样分别绘制，款式购买只影响纹样，调色盘始终免费。
+ T.wall=function(name,f,raw){if(raw)return baseWall(name,f,raw);var c=T.canvas(256),g=c.getContext('2d'),p=f.wallpaper,color=C.PALETTE[f.color||0];g.fillStyle=color;g.fillRect(0,0,256,256);g.strokeStyle='rgba(90,65,48,.17)';g.lineWidth=1;
+ for(var y=0;y<256;y+=16)for(var x=0;x<256;x+=16){if(p===1||p===6){g.fillStyle='rgba(110,78,48,.12)';g.fillRect(x,0,p===6?6:1,256);}if(p===2){g.fillStyle='#b57f87';g.beginPath();g.arc(x+8,y+8,2,0,7);g.fill();}if(p===3||p===7){g.strokeRect(x+(p===3&&y%32?8:0),y,p===3?32:16,16);}if(p===4){g.fillStyle='rgba(255,255,255,.18)';if((x+y)%32===0)g.fillRect(x,y,16,16);}if(p===5){g.fillStyle='rgba(255,255,255,.05)';g.beginPath();g.ellipse(x,y,24,12,.4,0,7);g.fill();}}
+ if(f.trim!==3){g.fillStyle=C.PALETTE[(f.trimColor||0)%6];g.fillRect(0,170,256,86);g.strokeStyle='rgba(90,65,48,.25)';for(var n=8;n<256;n+=f.trim===1?12:40){g.strokeRect(n,182,f.trim===1?6:30,65);if(f.trim===4){g.beginPath();g.arc(n+15,182,15,Math.PI,0);g.stroke();}}}g.fillStyle='#ead8bf';g.fillRect(0,250,256,6);return c;};
+ // 六种地面保留各自拼缝，榻榻米有包边，绒毯以细颗粒表达柔软表面。
+ T.floor=function(v){if(v<3)return baseFloor(v);if(v===6||v===7){var wood=baseFloor(0),wg=wood.getContext('2d');wg.globalCompositeOperation='source-atop';wg.fillStyle=v===6?'rgba(255,236,195,.3)':'rgba(80,48,27,.25)';wg.fillRect(0,0,512,512);return wood;}var c=T.canvas(256),g=c.getContext('2d');g.fillStyle=M.MATERIALS.flooring[v][1];g.fillRect(0,0,256,256);if(v===3){g.save();g.translate(128,128);g.rotate(Math.PI/4);for(var y=-256;y<256;y+=16)for(var x=-256;x<256;x+=64){g.fillStyle=(x+y)%3?'#b99b79':'#a38465';g.fillRect(x,y,62,14);}g.restore();}else if(v===5){g.strokeStyle='#7f885f';g.lineWidth=5;for(var n=0;n<256;n+=85)g.strokeRect(n,0,85,256);g.lineWidth=.5;for(var j=0;j<256;j+=3){g.beginPath();g.moveTo(0,j);g.lineTo(256,j);g.stroke();}}else{for(var i=0;i<4000;i++){g.fillStyle=i%2?'rgba(255,255,255,.2)':'rgba(90,70,50,.1)';g.fillRect(i*73%256,i*131%256,1,1);}}return c;};
+ // 只加载离线包内素材，图集在启动时构建一次供房间、背包与二维降级共用。
+ async function prepare(assets){var names=['pano-day','pano-night','yard-ground','sakura-tree','sycamore-tree','wood-fence-flowers','errand-kiosk'];var images=await Promise.all(names.map(function(n){return load('./assets/scenery/riverside/'+n+'.webp');}));assets.scenery={};images.forEach(function(im,n){assets.scenery[names[n]]=im;});
+ var extras=await Promise.all(C.EXTRA.map(function(v,n){return load(n<9?'./assets/hd2d/'+v[0].replace(/_/g,'-')+'.webp':'./assets/stickers/'+v[0]+'.webp');}));var a=T.canvas(1024),g=a.getContext('2d');extras.forEach(function(im,n){g.drawImage(im,n%4*256+3,Math.floor(n/4)*256+3,250,250);});assets.extras=a;assets.extraImages=extras;return assets;}
+ function load(src){return new Promise(function(resolve,reject){var im=new Image();im.onload=function(){resolve(im);};im.onerror=function(){reject(new Error('素材加载失败：'+src));};im.src=src;});}
+ app.V4Art={prepare:prepare};
+}());

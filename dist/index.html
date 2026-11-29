@@ -1,327 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>掌心贴纸小屋</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100vh;
-      height: var(--app-height, 100vh);
-      overflow: hidden;
-      background-color: #FAF5EC;
-      color: #5A4636;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      background-color: #FAF5EC;
-      background-image: radial-gradient(#E5D7C3 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-    .top-hud {
-      flex-shrink: 0;
-      padding: 8px 12px 6px 12px;
-      padding-top: var(--content-top, var(--safe-area-inset-top, env(safe-area-inset-top, 8px)));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255, 253, 248, 0.94);
-      border: 1px solid #E8DAC8;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #5A4636;
-      box-shadow: 0 2px 8px rgba(90, 70, 54, 0.06);
-    }
-    .stage-wrap {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    #room-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-    .startup-status {
-      position: absolute;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      background: rgba(255, 253, 248, 0.92);
-      border: 1px solid #E8DAC8;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 11px;
-      color: #8C7562;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-    .tray-panel {
-      flex-shrink: 0;
-      background: #FFFDF8;
-      border-top: 1px solid #E8DAC8;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 8px 12px;
-      padding-bottom: calc(8px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
-      box-shadow: 0 -4px 18px rgba(90, 70, 54, 0.08);
-    }
-  </style>
-  <link rel="stylesheet" href="./assets/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f0e7">
+  <title>掌心贴纸小屋 · 河堤自由平层</title>
+  <!-- 静态首屏在脚本和房间贴图加载之前展示用途与等待说明。 -->
+  <style>html,body{margin:0;height:100%;background:#f6f0e7;color:#554738;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.studio{height:100%;display:flex;flex-direction:column}.masthead{padding:18px 20px}.stage{position:relative;flex:1;min-height:0;background:#e8dfd2}.stage canvas{width:100%;height:100%;display:block}.startup{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}[hidden]{display:none!important}</style>
+  <link rel="stylesheet" href="./assets/hd2d.css">
 </head>
 <body>
-  <div id="app-shell" class="app-shell">
-    <!-- 顶部 HUD：在静态首屏立即可见，支持容器安全区与胶囊避让 -->
-    <header class="top-hud">
-      <div class="hud-left">
-        <span class="brand-badge">掌心贴纸小屋</span>
-        <button id="btn-room-switch" type="button" class="hud-pill hud-btn" aria-label="切换小屋主题">
-          <span class="dot-room"></span>
-          <span id="room-name-label">落日奶油卧室</span>
-          <span class="caret">▾</span>
-        </button>
-      </div>
-      <div class="hud-right">
-        <div class="hud-pill coin-pill" title="贴纸金币">
-          <span class="icon-inline">🪙</span>
-          <span id="coin-count">90</span>
-        </div>
-        <div class="hud-pill score-pill" title="小屋治愈值">
-          <span class="icon-inline">✨</span>
-          <span id="healing-score">0</span>
-        </div>
-        <button id="btn-rank" type="button" class="hud-pill hud-btn hud-icon-btn" hidden aria-label="治愈榜">🏆</button>
-        <button id="btn-sound" type="button" class="hud-pill hud-btn hud-icon-btn" aria-label="开关音效">🔊</button>
-      </div>
+  <div class="studio" id="studio" aria-busy="true">
+    <header class="masthead">
+      <div><p class="eyebrow">PALM HOUSE · 掌心贴纸小屋</p><h1><span id="room-title">黄昏，刚好到家</span><span class="floor-label" id="floor-label">一室一厅</span></h1></div>
+      <div class="balance" aria-label="金币余额"><span>✦</span> <strong id="coins">90</strong></div>
     </header>
-
-    <!-- 中央微缩立体小屋画布 -->
-    <main id="stage-wrap" class="stage-wrap">
-      <canvas id="room-canvas" aria-label="微缩贴纸小屋画布"></canvas>
-
-      <!-- 左上角光影天气切换 -->
-      <div class="stage-float-left" role="group" aria-label="光影天气">
-        <button type="button" class="mood-chip active" data-mood="afternoon">☀ 午后</button>
-        <button type="button" class="mood-chip" data-mood="sunset">🌇 黄昏</button>
-        <button type="button" class="mood-chip" data-mood="rain">🌧 雨夜</button>
-        <button type="button" class="mood-chip" data-mood="night">🌙 深夜</button>
-      </div>
-
-      <!-- 右上角辅助功能 -->
-      <div class="stage-float-right">
-        <button id="btn-snap" type="button" class="util-chip active" aria-pressed="true">🧲 轻吸附</button>
-        <button id="btn-all-lights" type="button" class="util-chip">💡 全屋亮灯</button>
-        <button id="btn-photo-sticker" type="button" class="util-chip">📷 照片贴纸</button>
-        <input id="photo-input" type="file" accept="image/*" hidden />
-      </div>
-
-      <!-- 选中已贴贴纸后的快捷工具栏 -->
-      <div id="sticker-toolbar" class="sticker-toolbar" hidden>
-        <span id="selected-sticker-name" class="toolbar-title">贴纸</span>
-        <div class="toolbar-actions">
-          <button type="button" class="tb-btn" data-action="flip" aria-label="水平翻转">⇄ 翻转</button>
-          <button type="button" class="tb-btn" data-action="scale-down" aria-label="缩小">－</button>
-          <button type="button" class="tb-btn" data-action="scale-up" aria-label="放大">＋</button>
-          <button type="button" class="tb-btn" data-action="front" aria-label="图层上移">↑ 前</button>
-          <button type="button" class="tb-btn" data-action="back" aria-label="图层下移">↓ 后</button>
-          <button id="tb-light-btn" type="button" class="tb-btn tb-btn-warm" data-action="toggle-light" hidden>💡 开关</button>
-          <button type="button" class="tb-btn tb-btn-danger" data-action="remove" aria-label="收回到贴纸本">↩ 收回</button>
-        </div>
-      </div>
-
-      <!-- 静态与异步状态提示 -->
-      <p id="startup-status" class="startup-status" role="status">正在摊开手帐贴纸本…若长时间未就绪可退出重进</p>
-      <button id="retry-boot-btn" type="button" class="retry-btn" hidden>重新加载</button>
+    <div class="weather-row" role="group" aria-label="房间光线">
+      <button type="button" data-mood="afternoon">午后</button><button type="button" data-mood="sunset" class="active">黄昏</button><button type="button" data-mood="rain">雨夜</button><button type="button" data-mood="night">深夜</button>
+      <button type="button" id="sound" disabled aria-pressed="true" aria-label="关闭音效">声</button>
+      <button type="button" id="save-status" class="save-status" aria-live="polite" disabled>正在准备</button>
+    </div>
+    <!-- 房间导航与金币扩建共用模型中的解锁状态。 -->
+    <div class="floor-bar"><!-- 房间导航只允许进入已解锁房间，扩建价格由模型读取。 -->
+    <button data-floor="1">客厅</button><button data-floor="2">主卧</button><button data-floor="3">房间 3</button><button data-floor="4">房间 4</button><button id="expand-next">扩建 · 120 币</button></div>
+    <main class="stage" id="stage">
+      <!-- 舞台内提示跟随画布布局，底部抽屉展开时也不会盖住素材卡。 -->
+      <div class="toast" id="toast" role="status" hidden></div>
+      <canvas id="hd2d-canvas" aria-label="可环视和布置的奶油卧室"></canvas>
+      <canvas id="fallback-canvas" hidden aria-label="卧室平面装修预览"></canvas>
+      <div class="scene-label"><span class="scene-dot"></span><span id="scene-label">奶油卧室</span><span class="scene-sub" id="scene-sub">一间小屋，慢慢住成喜欢的样子</span></div>
+      <p class="quality-notice" id="quality-notice" role="status" hidden></p>
+      <div class="startup" id="startup"><div><span class="startup-house" aria-hidden="true">⌂</span><h2>欢迎回到你的小屋</h2><p id="startup-message" role="status">正在准备房间。若长时间未就绪，请退出后重进。</p><button type="button" id="retry" hidden>重新加载</button></div></div>
+      <div class="selection-tools" id="selection-tools" hidden><span id="selected-name"></span><button type="button" id="rotate">旋转 90°</button><button type="button" id="item-light" hidden>切换灯光</button><button type="button" id="retrieve-home" hidden>收回</button><button type="button" id="deselect" aria-label="取消选择">×</button></div>
+      <div class="walk-points" id="walk-points" hidden aria-label="走到房间里的不同位置"><button type="button" data-spot="0">门口</button><button type="button" data-spot="1">中央</button><button type="button" data-spot="2">窗前</button></div>
+      <button class="outside-range" id="outside-range">街区远景</button><button class="unpack-room" id="unpack-room" hidden>拆开搬家纸箱</button><div class="camera-switch" id="camera-switch"><button type="button" data-camera="inside" class="active" disabled>走进屋里</button><button type="button" data-camera="orbit" disabled>模型环绕</button><button type="button" data-camera="outside" disabled>出门看房</button></div>
+      <button type="button" class="exit-wall" id="exit-wall" hidden>← 返回房间</button>
     </main>
-
-    <!-- 底部手帐贴纸抽屉 -->
-    <section id="tray-panel" class="tray-panel" aria-label="贴纸本与操作区">
-      <div class="action-strip">
-        <button id="btn-open-bag" type="button" class="act-btn act-primary">🎁 撕盲袋 (30币)</button>
-        <button id="btn-open-bubble" type="button" class="act-btn act-mint">🫧 捏气泡赚币</button>
-        <button id="btn-open-album" type="button" class="act-btn">📖 图鉴</button>
-        <button id="btn-open-postcard" type="button" class="act-btn act-pink">🖼️ 晒明信片</button>
-      </div>
-
-      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="贴纸分类">
-        <button type="button" class="cat-tab active" data-cat="all">全部</button>
-        <button type="button" class="cat-tab" data-cat="furniture">家具</button>
-        <button type="button" class="cat-tab" data-cat="decor">摆件</button>
-        <button type="button" class="cat-tab" data-cat="light">灯饰</button>
-        <button type="button" class="cat-tab" data-cat="pet">萌物</button>
-      </div>
-
-      <div id="sticker-tray" class="sticker-tray" aria-label="可用贴纸列表"></div>
+    <section class="drawer" id="materials" hidden aria-label="硬装材质">
+      <div class="drawer-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>给小屋换个心情</h2></div><button type="button" class="close-button" id="close-materials" aria-label="关闭硬装抽屉">×</button></div>
+      <div class="material-tabs" role="group" aria-label="硬装部位"><button type="button" data-material="flooring" class="active">地板</button><button type="button" data-material="window">窗型</button><button type="button" data-material="wallpaper">墙纸</button><button type="button" data-material="trim">护墙板</button></div>
+      <div class="material-tabs exterior-tabs"><button data-material="paint">外墙</button><button data-material="roof">屋顶</button><button data-material="awning">雨篷</button><button data-material="door">大门</button><button data-material="name">门牌</button></div>
+      <div id="name-row" hidden><label for="home-name">小屋名字 · 最多 16 字</label><input id="home-name" type="text" autocomplete="off"><button id="save-name">免费保存门牌</button></div>
+      <div class="wall-tabs" id="wall-tabs" hidden role="group" aria-label="装修哪面墙"><button type="button" data-wall="north">北 · 床头墙</button><button type="button" data-wall="east">东 · 窗景墙</button><button type="button" data-wall="south">南 · 入户墙</button><button type="button" data-wall="west">西 · 照片墙</button></div>
+      <div class="swatches" id="swatches"></div>
+      <div class="preview-footer"><p id="material-hint">已购材质可直接使用</p><button type="button" id="confirm-material" hidden>购买并应用</button></div>
     </section>
+    <section class="furniture-panel" id="furniture-panel" hidden aria-label="已摆放的家具"><div class="furniture-heading"><span>选一件，挪到喜欢的位置</span><button type="button" id="snap" aria-pressed="true">轻吸附 · 开</button></div><div class="furniture-tray" id="furniture-tray"></div></section>
+    <footer class="bottom-bar"><p class="gesture-hint" id="gesture-hint">手指轻轻拖动，看看家的另一面</p><nav aria-label="装修工具"><button type="button" id="edit" disabled><span class="tool-symbol">◇</span>布置家具</button><button type="button" id="open-materials" disabled><span class="tool-symbol">▧</span>更换硬装</button><button type="button" id="ceiling-light" disabled aria-pressed="true"><span class="tool-symbol">☼</span>屋顶灯光</button></nav></footer>
   </div>
-
-  <!-- 1. 切换 / 解锁小屋主题弹窗 -->
-  <div id="modal-rooms" class="modal-backdrop" hidden>
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>选择你的手帐小屋</h3>
-        <button type="button" class="modal-close" data-close="modal-rooms" aria-label="关闭">✕</button>
-      </div>
-      <div id="room-list" class="room-list"></div>
-    </div>
-  </div>
-
-  <!-- 2. 划开撕盲袋弹窗 -->
-  <div id="modal-blindbag" class="modal-backdrop" hidden>
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>手帐贴纸盲袋</h3>
-        <button type="button" class="modal-close" data-close="modal-blindbag" aria-label="关闭">✕</button>
-      </div>
-      <div class="bag-pool-tabs">
-        <button type="button" class="bag-pool-btn active" data-pool="sunset_bedroom">落日卧室袋</button>
-        <button type="button" class="bag-pool-btn" data-pool="rainy_bakery">面包房袋</button>
-        <button type="button" class="bag-pool-btn" data-pool="all">混装惊喜袋</button>
-      </div>
-
-      <div id="bag-stage" class="bag-stage">
-        <div id="bag-pouch" class="bag-pouch">
-          <div id="bag-tear-strip" class="bag-tear-strip">
-            <span class="tear-hint">✂ 按住向右划开袋口 ┈┈▸</span>
-            <div id="bag-tear-progress" class="bag-tear-progress"></div>
-          </div>
-          <div class="bag-body">
-            <div class="bag-emblem">✨</div>
-            <div id="bag-pouch-title" class="bag-pouch-title">落日奶油盲袋</div>
-            <div class="bag-pouch-sub">内含 3 张手绘白边贴纸 · 概率出✨镭射隐藏款</div>
-          </div>
-        </div>
-        <div class="bag-actions">
-          <button id="btn-pull-1" type="button" class="act-btn act-primary">拆 1 袋 · 30 币</button>
-          <button id="btn-pull-5" type="button" class="act-btn act-pink">五连拆 · 120 币 (必出精巧+)</button>
-        </div>
-      </div>
-
-      <div id="bag-results" class="bag-results" hidden>
-        <div id="bag-result-grid" class="bag-result-grid"></div>
-        <div class="bag-actions">
-          <button id="btn-bag-again" type="button" class="act-btn act-primary">再拆一袋 (30币)</button>
-          <button id="btn-bag-done" type="button" class="act-btn">收进贴纸本去贴</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. 捏快递气泡膜解压打工弹窗 -->
-  <div id="modal-minigame" class="modal-backdrop" hidden>
-    <div class="modal-card modal-card-wide">
-      <div class="modal-head">
-        <h3>捏快递气泡膜 · 赚装修金币</h3>
-        <button type="button" class="modal-close" data-close="modal-minigame" aria-label="关闭">✕</button>
-      </div>
-      <div class="mg-stats">
-        <span class="mg-stat">⏱ <strong id="mg-timer">20</strong>s</span>
-        <span class="mg-stat">🪙 +<strong id="mg-coins">0</strong></span>
-        <span class="mg-stat">🔥 连爆 <strong id="mg-combo">0</strong></span>
-      </div>
-      <p class="mg-tip">点击或手指一路滑动连爆气泡！金色泡 +5 币，礼盒泡送贴纸，整版捏完 +8 币</p>
-
-      <div id="bubble-wrap-board" class="bubble-wrap-board">
-        <div id="bubble-grid" class="bubble-grid"></div>
-        <div id="mg-overlay" class="mg-overlay">
-          <div id="mg-overlay-title" class="mg-overlay-title">20 秒沉浸式捏气泡</div>
-          <div id="mg-overlay-sub" class="mg-overlay-sub">捏爆清脆气泡，轻松赚满抽盲袋经费！</div>
-          <div class="mg-overlay-actions">
-            <button id="btn-mg-start" type="button" class="act-btn act-mint">开始捏气泡</button>
-            <button id="btn-mg-to-bag" type="button" class="act-btn act-primary" hidden>去撕盲袋</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. 造景图鉴弹窗 -->
-  <div id="modal-album" class="modal-backdrop" hidden>
-    <div class="modal-card modal-card-tall">
-      <div class="modal-head">
-        <h3>造景贴纸图鉴 <span id="album-progress" class="album-progress">0 / 34</span></h3>
-        <button type="button" class="modal-close" data-close="modal-album" aria-label="关闭">✕</button>
-      </div>
-      <div class="bag-pool-tabs">
-        <button type="button" class="album-filter-btn active" data-filter="all">全部图鉴</button>
-        <button type="button" class="album-filter-btn" data-filter="sunset_bedroom">落日卧室</button>
-        <button type="button" class="album-filter-btn" data-filter="rainy_bakery">面包房</button>
-        <button type="button" class="album-filter-btn" data-filter="holo">✨ 隐藏款</button>
-      </div>
-      <div id="album-grid" class="album-grid"></div>
-    </div>
-  </div>
-
-  <!-- 5. 拍立得手帐明信片出图弹窗 -->
-  <div id="modal-postcard" class="modal-backdrop" hidden>
-    <div class="modal-card modal-card-tall">
-      <div class="modal-head">
-        <h3>手帐明信片留念</h3>
-        <button type="button" class="modal-close" data-close="modal-postcard" aria-label="关闭">✕</button>
-      </div>
-      <div class="postcard-preview-wrap">
-        <img id="postcard-img" class="postcard-img" alt="我的手帐小屋明信片预览" />
-      </div>
-      <div class="postcard-title-row">
-        <label for="postcard-title-input" class="postcard-label">手帐标题</label>
-        <input id="postcard-title-input" type="text" maxlength="16" class="postcard-input" value="今日份治愈小窝" />
-        <button id="btn-regen-postcard" type="button" class="tb-btn">刷新卡片</button>
-      </div>
-      <div class="postcard-actions">
-        <button id="btn-save-album" type="button" class="act-btn">📥 保存到相册</button>
-        <button id="btn-post-note" type="button" class="act-btn act-pink">📝 发笔记晒小屋</button>
-        <button id="btn-post-comment" type="button" class="act-btn act-mint">💬 发评论区打卡</button>
-        <button id="btn-share-poster" type="button" class="act-btn act-primary" hidden>💌 分享给好友</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. 可选排行榜弹窗（仅接口授权时开放） -->
-  <div id="modal-rank" class="modal-backdrop" hidden>
-    <div class="modal-card modal-card-tall">
-      <div class="modal-head">
-        <h3>小屋治愈榜</h3>
-        <button type="button" class="modal-close" data-close="modal-rank" aria-label="关闭">✕</button>
-      </div>
-      <div id="rank-my-box" class="rank-my-box">正在获取我的排名…</div>
-      <div id="rank-list-box" class="rank-list-box"></div>
-    </div>
-  </div>
-
-  <!-- 浮动拖拽贴纸替身 & 轻提示 -->
-  <div id="drag-ghost" class="drag-ghost" hidden>
-    <img id="drag-ghost-img" alt="" />
-  </div>
-  <div id="toast" class="toast" hidden></div>
-
+  <!-- 卧室入口依次加载存储桥、手势音效、状态与渲染依赖。 -->
   <script defer src="./assets/xhs-bridge.js"></script>
   <script defer src="./assets/audio.js"></script>
-  <script defer src="./assets/catalog.js"></script>
-  <script defer src="./assets/renderer.js"></script>
+  <script defer src="./assets/hd2d-model.js"></script>
+  <script defer src="./assets/v4-content.js"></script>
+  <script defer src="./assets/hd2d-textures.js"></script>
+  <script defer src="./assets/v4-art.js"></script>
+  <script defer src="./assets/hd2d-exterior.js"></script>
+  <script defer src="./assets/hd2d-gl.js"></script>
+  <script defer src="./assets/hd2d-fallback.js"></script>
+  <script defer src="./assets/v4-scene.js"></script>
+  <script defer src="./assets/pig-wash.js"></script>
+  <script defer src="./assets/window-wash.js"></script>
   <script defer src="./assets/minigame.js"></script>
-  <script defer src="./assets/app.js"></script>
+  <script defer src="./assets/hd2d-app.js"></script>
+  <script defer src="./assets/v4-ui.js"></script>
 </body>
 </html>

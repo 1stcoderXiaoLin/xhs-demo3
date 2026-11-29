@@ -19,7 +19,7 @@
 
     var running = false;
     var pointerActive = false;
-    var timeLeft = ROUND_SECONDS;
+    var timeLeft = ROUND_SECONDS, deadline = 0;
     var earnedCoins = 0;
     var combo = 0;
     var bonusStickers = 0;
@@ -106,10 +106,11 @@
       }
       window.StickerRoom.XhsBridge.setKeepScreenOn(false);
 
+      // 正常到时算完工。中途离场结算已有收获，同一轮在关闭或继续操作时只会发放一次。
+      if ((completed || earnedCoins > 0 || bonusStickers > 0) && options && typeof options.onFinish === 'function') {
+        options.onFinish({ coins: earnedCoins, bonusStickers: bonusStickers, completed: completed });
+      }
       if (completed) {
-        if (options && typeof options.onFinish === 'function') {
-          options.onFinish({ coins: earnedCoins, bonusStickers: bonusStickers });
-        }
         overlayTitleEl.textContent = '本局收获 +' + earnedCoins + ' 金币！';
         overlaySubEl.textContent = bonusStickers > 0
           ? '还捏出了 ' + bonusStickers + ' 张额外礼盒贴纸，快去撕盲袋吧~'
@@ -123,6 +124,8 @@
     function startRound() {
       window.StickerRoom.Audio.unlock();
       window.StickerRoom.Audio.uiTap();
+      if(options&&options.onStart)options.onStart();
+      deadline=performance.now()+ROUND_SECONDS*1000;
       running = true;
       pointerActive = false;
       timeLeft = ROUND_SECONDS;
@@ -136,7 +139,7 @@
 
       if (timerHandle) window.clearInterval(timerHandle);
       timerHandle = window.setInterval(function () {
-        timeLeft -= 1;
+        timeLeft = Math.max(0,Math.ceil((deadline-performance.now())/1000));
         updateHud();
         if (timeLeft <= 0) {
           stopRound(true);
@@ -166,7 +169,7 @@
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden && running) {
-        window.StickerRoom.XhsBridge.setKeepScreenOn(false);
+        stopRound(false);
       }
     });
 
@@ -185,6 +188,7 @@
         if (sheetTimeout) window.clearTimeout(sheetTimeout);
         timeLeft = ROUND_SECONDS;
         earnedCoins = 0;
+        bonusStickers = 0;
         combo = 0;
         updateHud();
         buildSheet();
@@ -196,11 +200,8 @@
       },
       forceStop: function () {
         stopRound(false);
-        if (earnedCoins > 0 && options && typeof options.onFinish === 'function') {
-          options.onFinish({ coins: earnedCoins, bonusStickers: bonusStickers });
-          earnedCoins = 0;
-          bonusStickers = 0;
-        }
+        earnedCoins = 0;
+        bonusStickers = 0;
       }
     };
   }
