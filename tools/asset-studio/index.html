@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掌心微缩家 · AI 美术资产管理工作台</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">PALM STUDIO</span>
+        <h1>AI 美术资产管理工作台</h1>
+        <nav class="nav-tabs" role="tablist">
+          <button type="button" class="nav-tab active" data-view="library">资产总库</button>
+          <button type="button" class="nav-tab" data-view="bible">美术规范 &amp; Prompt 生成器</button>
+          <button type="button" class="nav-tab" data-view="sheets">原图资产表</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="budget-box" title="已通过且启用的 WebP 资源总字节预算">
+          <div class="budget-label">
+            <span>入包 WebP 预算</span>
+            <strong id="budget-text">0 / 1229 KB</strong>
+          </div>
+          <div class="budget-track"><div class="budget-fill" id="budget-fill"></div></div>
+        </div>
+        <button type="button" class="btn primary" id="btn-open-import">+ 导入 AI 新图</button>
+        <button type="button" class="btn" id="btn-sync-all">全量同步</button>
+        <button type="button" class="btn" id="btn-build-zip">打包审计 ZIP</button>
+        <a class="btn ghost" href="/dist/index.html" target="_blank" rel="noopener">试玩小屋 ↗</a>
+      </div>
+    </header>
+
+    <!-- 视图 1：资产总库 -->
+    <main class="view-panel" id="view-library">
+      <div class="workspace-grid">
+        <!-- 左侧分类与筛选 -->
+        <aside class="sidebar">
+          <div class="side-section">
+            <div class="side-head">
+              <h3>一级分类</h3>
+              <button type="button" class="mini-link" id="btn-add-category">+ 新增</button>
+            </div>
+            <ul class="cat-list" id="cat-list"></ul>
+          </div>
+
+          <div class="side-section">
+            <h3>审核状态</h3>
+            <div class="chip-group" id="status-chips"></div>
+          </div>
+
+          <div class="side-section">
+            <h3>主题风格</h3>
+            <select id="filter-style" class="input-select"></select>
+          </div>
+
+          <div class="side-section">
+            <h3>房间归属</h3>
+            <select id="filter-room" class="input-select"></select>
+          </div>
+
+          <div class="side-section">
+            <label class="check-row">
+              <input type="checkbox" id="filter-warnings">
+              <span>仅看有体检告警 (<strong id="warning-total">0</strong>)</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- 中间资产列表 -->
+        <section class="catalog-pane">
+          <div class="toolbar">
+            <input type="search" id="search-input" class="search-input" placeholder="搜索 ID、中文名称或标签…">
+            <div class="toolbar-right">
+              <div class="bg-switch" role="group" aria-label="预览底色">
+                <button type="button" class="bg-btn active" data-bg="checker">棋盘格</button>
+                <button type="button" class="bg-btn" data-bg="cream">奶油墙</button>
+                <button type="button" class="bg-btn" data-bg="night">雨夜深底</button>
+              </div>
+              <div class="bg-switch" role="group" aria-label="视图切换">
+                <button type="button" class="view-mode-btn active" data-mode="grid">卡片</button>
+                <button type="button" class="view-mode-btn" data-mode="table">表格</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="batch-bar" id="batch-bar" hidden>
+            <span>已选 <strong id="batch-count">0</strong> 件</span>
+            <select id="batch-category" class="input-select compact"></select>
+            <button type="button" class="btn small" id="btn-batch-cat">改分类</button>
+            <button type="button" class="btn small primary" id="btn-batch-approve">批量通过</button>
+            <button type="button" class="btn small" id="btn-batch-enable">启用入包</button>
+            <button type="button" class="btn small" id="btn-batch-clear">取消选择</button>
+          </div>
+
+          <div class="asset-grid bg-checker" id="asset-grid"></div>
+          <div class="asset-table-wrap" id="asset-table-wrap" hidden>
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="table-select-all"></th>
+                  <th>预览</th>
+                  <th>名称 / ID</th>
+                  <th>分类</th>
+                  <th>风格 / 房间</th>
+                  <th>尺寸 &amp; 体积</th>
+                  <th>网格 w×d×h</th>
+                  <th>状态</th>
+                  <th>入包</th>
+                </tr>
+              </thead>
+              <tbody id="asset-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 右侧实时精校与质检抽屉 -->
+        <aside class="inspector" id="inspector">
+          <div class="inspector-empty" id="inspector-empty">
+            <p>点击任意家具卡片，即可在此处做：</p>
+            <ul>
+              <li>2:1 等距菱形底格与支撑面实时对齐</li>
+              <li>左右镜像翻转与雨夜深底紫边排查</li>
+              <li>单件抠图溢色参数微调与热重跑</li>
+              <li>审核通过 / 驳回与分类归档</li>
+            </ul>
+          </div>
+
+          <div class="inspector-body" id="inspector-body" hidden>
+            <div class="inspector-head">
+              <div>
+                <h2 id="ins-title">家具名称</h2>
+                <code id="ins-id">item_id</code>
+              </div>
+              <span class="status-pill" id="ins-status-pill">已通过</span>
+            </div>
+
+            <!-- 2:1 等距实时校验画布 -->
+            <div class="preview-card">
+              <canvas id="iso-preview-canvas" width="360" height="280"></canvas>
+              <div class="preview-controls">
+                <button type="button" class="btn tiny" id="btn-ins-rot">镜像翻转 (rot=0)</button>
+                <button type="button" class="btn tiny" id="btn-ins-bg">底色：奶油</button>
+                <button type="button" class="btn tiny" id="btn-ins-cup">放测试杯</button>
+              </div>
+            </div>
+
+            <div class="warnings-box" id="ins-warnings" hidden></div>
+
+            <div class="form-section">
+              <h4>基础分类与审核</h4>
+              <div class="form-grid-2">
+                <label>中文名称<input type="text" id="f-name"></label>
+                <label>一级分类<select id="f-category"></select></label>
+                <label>主题风格<select id="f-style"></select></label>
+                <label>房间归属<select id="f-room"></select></label>
+                <label>经济层级<select id="f-tier"></select></label>
+                <label>审核状态<select id="f-status"></select></label>
+              </div>
+              <label class="full-label">标签（逗号分隔）<input type="text" id="f-tags"></label>
+              <label class="full-label">质检备注<input type="text" id="f-qaNotes" placeholder="如：桌面干净、镜像自然"></label>
+              <label class="check-row">
+                <input type="checkbox" id="f-enabled">
+                <span>允许同步进小工具与打包 ZIP（需状态为“已通过”）</span>
+              </label>
+            </div>
+
+            <div class="form-section">
+              <h4>等距几何与实时锚点校准</h4>
+              <div class="form-grid-3">
+                <label>宽 w (半格)<input type="number" id="f-w" min="1" max="12" step="1"></label>
+                <label>深 d (半格)<input type="number" id="f-d" min="1" max="12" step="1"></label>
+                <label>高 h<input type="number" id="f-h" min="0.02" max="4" step="0.02"></label>
+              </div>
+              <div class="slider-row">
+                <label>缩放 scale <strong id="val-scale">1.00</strong>
+                  <input type="range" id="f-scale" min="0.6" max="1.6" step="0.01">
+                </label>
+                <label>纵向落点偏移 yBias <strong id="val-yBias">2</strong>
+                  <input type="range" id="f-yBias" min="-12" max="16" step="1">
+                </label>
+              </div>
+              <div class="form-grid-3">
+                <label>图层 layer
+                  <select id="f-layer">
+                    <option value="floor">floor (地板)</option>
+                    <option value="rug">rug (地毯)</option>
+                    <option value="small">small (小物)</option>
+                    <option value="wall">wall (墙饰)</option>
+                    <option value="box">box (箱子)</option>
+                  </select>
+                </label>
+                <label>落位音效
+                  <select id="f-sound">
+                    <option value="wood">wood (原木)</option>
+                    <option value="plush">plush (毛绒)</option>
+                    <option value="ceramic">ceramic (陶瓷)</option>
+                    <option value="glass">glass (玻璃)</option>
+                    <option value="cardboard">cardboard (纸箱)</option>
+                    <option value="cat">cat (猫咪)</option>
+                  </select>
+                </label>
+                <label>互动类型
+                  <select id="f-interaction">
+                    <option value="">无</option>
+                    <option value="lamp">lamp (开关灯)</option>
+                    <option value="cat">cat (猫咪)</option>
+                    <option value="vinyl">vinyl (黑胶)</option>
+                    <option value="steam">steam (热气)</option>
+                    <option value="sparkle">sparkle (闪光)</option>
+                  </select>
+                </label>
+              </div>
+              <div id="surface-editor-wrap" class="surface-box">
+                <div class="surface-head">
+                  <span>顶部支撑面 (zOffset)</span>
+                  <button type="button" class="mini-link" id="btn-toggle-surface">+ 添加支撑面</button>
+                </div>
+                <div id="surface-fields" hidden>
+                  <div class="form-grid-2">
+                    <label>支撑面名<input type="text" id="f-surf-label" placeholder="如：桌面"></label>
+                    <label>高度 zOffset<input type="number" id="f-surf-z" min="0.01" max="3" step="0.02"></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4>品红抠图与 WebP 热调参</h4>
+              <div class="form-grid-3">
+                <label>最大边 px<input type="number" id="f-maxSide" min="48" max="512" step="4"></label>
+                <label>质量 Q<input type="number" id="f-quality" min="50" max="98" step="1"></label>
+                <label>去溢色强度
+                  <select id="f-despill">
+                    <option value="gentle">gentle (温和)</option>
+                    <option value="default">default (标准)</option>
+                    <option value="strong">strong (强力)</option>
+                  </select>
+                </label>
+              </div>
+              <button type="button" class="btn full-btn" id="btn-reprocess-one">↻ 仅重新去背并压缩此件</button>
+            </div>
+
+            <div class="inspector-actions">
+              <button type="button" class="btn success" id="btn-approve-one">✓ 通过</button>
+              <button type="button" class="btn danger" id="btn-reject-one">✕ 驳回</button>
+              <button type="button" class="btn primary" id="btn-save-one">保存并同步</button>
+              <button type="button" class="btn ghost danger-text" id="btn-delete-one">删除</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- 视图 2：美术规范 & Prompt 生成器 -->
+    <section class="view-panel" id="view-bible" hidden>
+      <div class="bible-grid">
+        <div class="bible-card">
+          <h2>AI 生图规范 Prompt 一键生成器</h2>
+          <p class="muted">自动锁定 `2:1` 正交等距投影、`rot=0` 朝右下、左上 45° 柔暖主光与纯 `#FF00FF` 无阴影背景。</p>
+
+          <div class="form-grid-2">
+            <label>出图排版方式
+              <select id="pg-mode">
+                <option value="single">单品 1:1 精绘 (single)</option>
+                <option value="2x2">2×2 四宫格资产表 (sheet)</option>
+                <option value="3x3">3×3 九宫格小物表 (sheet)</option>
+              </select>
+            </label>
+            <label>目标一级分类
+              <select id="pg-cat"></select>
+            </label>
+            <label>主题风格
+              <select id="pg-style"></select>
+            </label>
+            <label>特殊几何约束
+              <select id="pg-constraint">
+                <option value="standard">标准朝右下靠左后墙</option>
+                <option value="surface_empty">带承载面桌柜（强制顶面清空）</option>
+                <option value="rug_flat">地毯织物（强制 2:1 菱形平铺）</option>
+                <option value="wall_plane">墙面装饰（贴合左后墙平面）</option>
+              </select>
+            </label>
+          </div>
+          <label class="full-label">物品清单 / 英文或中文描述（多格可用换行分隔）
+            <textarea id="pg-desc" rows="4" placeholder="例如：A cream rattan armchair with blush bouclé cushion, short honey oak legs"></textarea>
+          </label>
+          <div class="prompt-actions">
+            <button type="button" class="btn primary" id="btn-gen-prompt">生成规范 Prompt</button>
+            <button type="button" class="btn" id="btn-copy-prompt">复制 Prompt</button>
+          </div>
+          <textarea id="pg-output" class="prompt-output" rows="8" readonly></textarea>
+        </div>
+
+        <div class="bible-card">
+          <h2>五大主色盘 &amp; 标杆参考</h2>
+          <div class="palette-row" id="palette-row">
+            <button type="button" class="palette-chip" data-hex="#F7F1E5"><span style="background:#F7F1E5"></span>奶油白 #F7F1E5</button>
+            <button type="button" class="palette-chip" data-hex="#D9A673"><span style="background:#D9A673"></span>蜜糖橡木 #D9A673</button>
+            <button type="button" class="palette-chip" data-hex="#E9B4AA"><span style="background:#E9B4AA"></span>腮红蜜桃 #E9B4AA</button>
+            <button type="button" class="palette-chip" data-hex="#B7C8B3"><span style="background:#B7C8B3"></span>鼠尾草绿 #B7C8B3</button>
+            <button type="button" class="palette-chip" data-hex="#F2BA68"><span style="background:#F2BA68"></span>琥珀暖金 #F2BA68</button>
+          </div>
+          <div class="golden-ref">
+            <p class="muted">全项目唯一标杆参考图（Golden Reference · <code>artifacts/v5/raw/sheet1_large.png</code>）：</p>
+            <img src="/raw/sheet1_large.png" alt="Golden Reference">
+          </div>
+          <h3>7 项入库 QA 硬门禁</h3>
+          <ol class="qa-checklist">
+            <li>2:1 等距棱边平行且默认朝右下（<code>rot=0</code>）</li>
+            <li>左上 45° 柔暖主光，奶油黏土/羊羔绒/橡木微缩手办质感</li>
+            <li>主体底部无阴影、无地面切片、无文字水印</li>
+            <li>「棋盘格 + 雨夜深底」下边缘无粉紫光晕、封闭孔洞已清透</li>
+            <li>桌柜/书架顶面无预绘杂物，测试杯落位高度严丝合缝</li>
+            <li><code>yBias / scale</code> 贴地自然，<code>rot=1</code> 水平镜像不歪斜</li>
+            <li>单件 WebP 体积未超对应一级分类警戒预算</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：原图资产表 -->
+    <section class="view-panel" id="view-sheets" hidden>
+      <div class="sheets-wrap">
+        <div class="bible-card">
+          <h2>原始 AI 资产表（<code>artifacts/v5/raw/</code>）</h2>
+          <div class="raw-list" id="raw-list"></div>
+        </div>
+        <div class="bible-card">
+          <h2>合成质检拼图（<code>artifacts/v5/qa-sprites.png</code>）</h2>
+          <img id="qa-sprites-img" class="qa-sheet-img" src="/artifacts/qa-sprites.png" alt="QA Sprite Sheet">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 导入 AI 新图与切片向导弹窗 -->
+  <div class="modal-backdrop" id="import-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>导入 AI 原图并自动去背入库</h3>
+        <button type="button" class="btn small" id="btn-close-import">×</button>
+      </div>
+      <div class="modal-body import-grid">
+        <div class="import-left">
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="import-file" accept="image/png,image/jpeg,image/webp" hidden>
+            <p>点击或拖拽 AI 生成图到这里（支持单图 / 2×2 / 3×3 / Blender 透明图）</p>
+          </div>
+          <canvas id="import-preview-canvas" width="380" height="380"></canvas>
+        </div>
+        <div class="import-right">
+          <div class="form-grid-3">
+            <label>原图模式
+              <select id="imp-kind">
+                <option value="sheet">多格资产表 (sheet)</option>
+                <option value="single">单品 1:1 (single)</option>
+                <option value="blender_render">3D 透明图 (blender)</option>
+              </select>
+            </label>
+            <label>列数 Cols<input type="number" id="imp-cols" min="1" max="5" value="2"></label>
+            <label>行数 Rows<input type="number" id="imp-rows" min="1" max="5" value="2"></label>
+          </div>
+          <label class="full-label">归档文件名<input type="text" id="imp-filename" placeholder="如：sheet5_bath.png"></label>
+          <div class="import-cells" id="import-cells"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn" id="btn-cancel-import">取消</button>
+            <button type="button" class="btn primary" id="btn-submit-import">导入并自动去背入库</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增分类弹窗 -->
+  <div class="modal-backdrop" id="cat-modal" hidden>
+    <div class="modal-card small-modal">
+      <div class="modal-head">
+        <h3>新增一级分类</h3>
+        <button type="button" class="btn small" id="btn-close-cat">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="full-label">分类英文 ID（小写下划线）<input type="text" id="new-cat-id" placeholder="如：plant_decor"></label>
+        <label class="full-label">分类中文名<input type="text" id="new-cat-label" placeholder="如：绿植花艺"></label>
+        <div class="form-grid-3">
+          <label>默认图层
+            <select id="new-cat-layer">
+              <option value="small">small</option>
+              <option value="floor">floor</option>
+              <option value="wall">wall</option>
+              <option value="rug">rug</option>
+            </select>
+          </label>
+          <label>默认最大边<input type="number" id="new-cat-maxside" value="140"></label>
+          <label>字节预算<input type="number" id="new-cat-budget" value="6144"></label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn primary" id="btn-save-cat">创建分类</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio-toast" id="studio-toast" hidden></div>
+
+  <script src="./studio.js"></script>
+</body>
+</html>

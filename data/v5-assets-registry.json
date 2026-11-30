@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": 1,
+  "artSpecVersion": "v5.0",
+  "goldenReference": "sheet1_large.png",
+  "budget": {
+    "maxTotalWebpBytes": 1258291,
+    "recommendedZipBytes": 2097152
+  },
+  "categories": [
+    {
+      "id": "large_furniture",
+      "label": "大件家具",
+      "defaultLayer": "floor",
+      "defaultMaxSide": 310,
+      "budgetBytes": 16384
+    },
+    {
+      "id": "medium_furniture",
+      "label": "中件家具",
+      "defaultLayer": "floor",
+      "defaultMaxSide": 250,
+      "budgetBytes": 12288
+    },
+    {
+      "id": "rug_floor",
+      "label": "地毯织物",
+      "defaultLayer": "rug",
+      "defaultMaxSide": 320,
+      "budgetBytes": 16384
+    },
+    {
+      "id": "tabletop_prop",
+      "label": "桌面摆件",
+      "defaultLayer": "small",
+      "defaultMaxSide": 136,
+      "budgetBytes": 6144
+    },
+    {
+      "id": "lighting",
+      "label": "氛围灯饰",
+      "defaultLayer": "small",
+      "defaultMaxSide": 140,
+      "budgetBytes": 6144
+    },
+    {
+      "id": "wall_decor",
+      "label": "墙面装饰",
+      "defaultLayer": "wall",
+      "defaultMaxSide": 210,
+      "budgetBytes": 10240
+    },
+    {
+      "id": "companion_pet",
+      "label": "萌宠角色",
+      "defaultLayer": "small",
+      "defaultMaxSide": 170,
+      "budgetBytes": 8192
+    },
+    {
+      "id": "system_box",
+      "label": "拆箱容器",
+      "defaultLayer": "box",
+      "defaultMaxSide": 180,
+      "budgetBytes": 6144
+    }
+  ],
+  "stylePacks": [
+    {
+      "id": "cream_french",
+      "label": "法式奶油"
+    },
+    {
+      "id": "jp_wood",
+      "label": "日系原木"
+    },
+    {
+      "id": "sweet_ins",
+      "label": "韩系甜品"
+    },
+    {
+      "id": "retro_study",
+      "label": "复古书房"
+    },
+    {
+      "id": "universal",
+      "label": "百搭通用"
+    }
+  ],
+  "roomTags": [
+    {
+      "id": "living",
+      "label": "客厅"
+    },
+    {
+      "id": "bedroom",
+      "label": "卧室"
+    },
+    {
+      "id": "study",
+      "label": "书房"
+    },
+    {
+      "id": "bath",
+      "label": "卫浴"
+    },
+    {
+      "id": "balcony",
+      "label": "阳台花房"
+    },
+    {
+      "id": "any",
+      "label": "全屋通用"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "starter",
+      "label": "初始精装"
+    },
+    {
+      "id": "box",
+      "label": "拆箱核心"
+    },
+    {
+      "id": "shop",
+      "label": "商店直购"
+    },
+    {
+      "id": "sr",
+      "label": "典藏互动"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "draft",
+      "label": "草稿"
+    },
+    {
+      "id": "pending_qa",
+      "label": "待质检"
+    },
+    {
+      "id": "approved",
+      "label": "已通过"
+    },
+    {
+      "id": "rejected",
+      "label": "已驳回"
+    },
+    {
+      "id": "archived",
+      "label": "已归档"
+    }
+  ],
+  "assets": [
+    {
+      "id": "cream_bed",
+      "name": "奶油云朵软床",
+      "category": "large_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "bedroom",
+      "tier": "starter",
+      "tags": [
+        "床",
+        "软包",
+        "主卧"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "Golden Reference 标杆大件，透视朝向标准",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet1_large.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 320,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 6,
+        "d": 5,
+        "h": 1.25,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "plush",
+        "scale": 1.05,
+        "yBias": 3,
+        "surfaces": [
+          {
+            "id": "bed_top",
+            "label": "软床面",
+            "ox": 1,
+            "oy": 0,
+            "w": 5,
+            "d": 5,
+            "zOffset": 0.56
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/cream_bed.webp",
+        "w": 320,
+        "h": 272,
+        "bytes": 13416,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "oak_desk",
+      "name": "蜜糖原木书桌",
+      "category": "large_furniture",
+      "stylePack": "jp_wood",
+      "roomTag": "study",
+      "tier": "starter",
+      "tags": [
+        "书桌",
+        "原木",
+        "可叠放"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "桌面干净平整，适配窗台下方高度",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet1_large.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 300,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 3,
+        "d": 5,
+        "h": 1.02,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1.04,
+        "yBias": 3,
+        "surfaces": [
+          {
+            "id": "desk_top",
+            "label": "书桌面",
+            "ox": 0,
+            "oy": 0,
+            "w": 3,
+            "d": 5,
+            "zOffset": 0.9
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/oak_desk.webp",
+        "w": 300,
+        "h": 279,
+        "bytes": 11634,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "oak_bookshelf",
+      "name": "原木三层书柜",
+      "category": "large_furniture",
+      "stylePack": "jp_wood",
+      "roomTag": "study",
+      "tier": "starter",
+      "tags": [
+        "书柜",
+        "收纳",
+        "原木"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "顶面平整可摆夜灯或植物",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet1_large.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 2
+      },
+      "processing": {
+        "maxSide": 280,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 4,
+        "h": 1.85,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1.04,
+        "yBias": 3,
+        "surfaces": [
+          {
+            "id": "shelf_top",
+            "label": "书柜顶",
+            "ox": 0,
+            "oy": 0,
+            "w": 2,
+            "d": 4,
+            "zOffset": 1.62
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/oak_bookshelf.webp",
+        "w": 204,
+        "h": 280,
+        "bytes": 10672,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cream_sofa",
+      "name": "羊羔绒云朵沙发",
+      "category": "large_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "living",
+      "tier": "starter",
+      "tags": [
+        "沙发",
+        "毛绒",
+        "客厅"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet1_large.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 3
+      },
+      "processing": {
+        "maxSide": 300,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 3,
+        "d": 5,
+        "h": 1.2,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "plush",
+        "scale": 1.04,
+        "yBias": 3,
+        "surfaces": [
+          {
+            "id": "sofa_seat",
+            "label": "沙发坐垫",
+            "ox": 1,
+            "oy": 0,
+            "w": 2,
+            "d": 5,
+            "zOffset": 0.46
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/cream_sofa.webp",
+        "w": 300,
+        "h": 286,
+        "bytes": 14666,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "coffee_table",
+      "name": "藤编椭圆茶几",
+      "category": "medium_furniture",
+      "stylePack": "jp_wood",
+      "roomTag": "living",
+      "tier": "starter",
+      "tags": [
+        "茶几",
+        "藤编",
+        "可叠放"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet2_medium.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 250,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 3,
+        "d": 4,
+        "h": 0.72,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1.02,
+        "yBias": 3,
+        "surfaces": [
+          {
+            "id": "table_top",
+            "label": "茶几面",
+            "ox": 0,
+            "oy": 0,
+            "w": 3,
+            "d": 4,
+            "zOffset": 0.64
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/coffee_table.webp",
+        "w": 250,
+        "h": 225,
+        "bytes": 10920,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cardboard_box",
+      "name": "搬家快递箱",
+      "category": "system_box",
+      "stylePack": "universal",
+      "roomTag": "any",
+      "tier": "starter",
+      "tags": [
+        "快递箱",
+        "拆箱",
+        "系统"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet2_medium.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 180,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.9,
+        "layer": "box",
+        "rotatable": false,
+        "sound": "cardboard",
+        "scale": 1.02,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/cardboard_box.webp",
+        "w": 165,
+        "h": 180,
+        "bytes": 5192,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "orange_cat",
+      "name": "打盹小橘猫",
+      "category": "companion_pet",
+      "stylePack": "universal",
+      "roomTag": "any",
+      "tier": "sr",
+      "tags": [
+        "猫咪",
+        "互动",
+        "陪伴"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet2_medium.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 2
+      },
+      "processing": {
+        "maxSide": 170,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.62,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "cat",
+        "interaction": "cat",
+        "scale": 0.95,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/orange_cat.webp",
+        "w": 170,
+        "h": 131,
+        "bytes": 5968,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "plaid_rug",
+      "name": "奶咖格纹毛毯",
+      "category": "rug_floor",
+      "stylePack": "cream_french",
+      "roomTag": "living",
+      "tier": "starter",
+      "tags": [
+        "地毯",
+        "格纹",
+        "织物"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet2_medium.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 3
+      },
+      "processing": {
+        "maxSide": 320,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 6,
+        "d": 5,
+        "h": 0.04,
+        "layer": "rug",
+        "rotatable": true,
+        "sound": "plush",
+        "scale": 1.06,
+        "yBias": 1,
+        "surfaces": [
+          {
+            "id": "rug_top",
+            "label": "地毯面",
+            "ox": 0,
+            "oy": 0,
+            "w": 6,
+            "d": 5,
+            "zOffset": 0.03
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/plaid_rug.webp",
+        "w": 320,
+        "h": 183,
+        "bytes": 15250,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "sunset_lamp",
+      "name": "落日氛围小台灯",
+      "category": "lighting",
+      "stylePack": "retro_study",
+      "roomTag": "study",
+      "tier": "box",
+      "tags": [
+        "台灯",
+        "发光",
+        "氛围"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 136,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.72,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "ceramic",
+        "interaction": "lamp",
+        "light": {
+          "color": "rgba(255, 168, 92, 0.56)",
+          "core": "rgba(255, 224, 155, 0.78)",
+          "radius": 130
+        },
+        "scale": 1.15,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/sunset_lamp.webp",
+        "w": 73,
+        "h": 136,
+        "bytes": 4414,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "bear_lamp",
+      "name": "奶油小熊夜灯",
+      "category": "lighting",
+      "stylePack": "sweet_ins",
+      "roomTag": "bedroom",
+      "tier": "box",
+      "tags": [
+        "夜灯",
+        "小熊",
+        "发光"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 136,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.68,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "plush",
+        "interaction": "lamp",
+        "light": {
+          "color": "rgba(255, 222, 138, 0.52)",
+          "core": "rgba(255, 245, 198, 0.76)",
+          "radius": 112
+        },
+        "scale": 1.18,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/bear_lamp.webp",
+        "w": 92,
+        "h": 136,
+        "bytes": 4008,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "vinyl_player",
+      "name": "手提黑胶唱片机",
+      "category": "tabletop_prop",
+      "stylePack": "retro_study",
+      "roomTag": "study",
+      "tier": "sr",
+      "tags": [
+        "黑胶",
+        "音乐",
+        "互动"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 2
+      },
+      "processing": {
+        "maxSide": 148,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.66,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "wood",
+        "interaction": "vinyl",
+        "scale": 0.88,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/vinyl_player.webp",
+        "w": 134,
+        "h": 148,
+        "bytes": 5530,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "matcha_latte",
+      "name": "热拉花抹茶拿铁",
+      "category": "tabletop_prop",
+      "stylePack": "sweet_ins",
+      "roomTag": "living",
+      "tier": "box",
+      "tags": [
+        "饮品",
+        "热气",
+        "下午茶"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "把手孔洞已清透",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 3
+      },
+      "processing": {
+        "maxSide": 124,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.5,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "ceramic",
+        "interaction": "steam",
+        "scale": 1.12,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/matcha_latte.webp",
+        "w": 120,
+        "h": 124,
+        "bytes": 4474,
+        "processedAt": "2026-11-30T19:14:40",
+        "warnings": []
+      }
+    },
+    {
+      "id": "strawberry_cake",
+      "name": "法式草莓奶油蛋糕",
+      "category": "tabletop_prop",
+      "stylePack": "sweet_ins",
+      "roomTag": "living",
+      "tier": "box",
+      "tags": [
+        "甜品",
+        "蛋糕",
+        "下午茶"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 4
+      },
+      "processing": {
+        "maxSide": 136,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.58,
+        "layer": "small",
+        "rotatable": false,
+        "sound": "ceramic",
+        "interaction": "sparkle",
+        "scale": 1.24,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/strawberry_cake.webp",
+        "w": 134,
+        "h": 136,
+        "bytes": 6182,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": [
+          "over_budget:6182>6144"
+        ]
+      }
+    },
+    {
+      "id": "book_stack",
+      "name": "莫兰迪精装绘本",
+      "category": "tabletop_prop",
+      "stylePack": "retro_study",
+      "roomTag": "study",
+      "tier": "box",
+      "tags": [
+        "书籍",
+        "书桌",
+        "莫兰迪"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 5
+      },
+      "processing": {
+        "maxSide": 136,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.45,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "wood",
+        "interaction": "sparkle",
+        "scale": 0.82,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/book_stack.webp",
+        "w": 136,
+        "h": 130,
+        "bytes": 4740,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "tulip_vase",
+      "name": "粉白郁金香花瓶",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "balcony",
+      "tier": "box",
+      "tags": [
+        "花艺",
+        "陶瓷",
+        "窗台"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 6
+      },
+      "processing": {
+        "maxSide": 136,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.76,
+        "layer": "small",
+        "rotatable": false,
+        "sound": "ceramic",
+        "interaction": "sparkle",
+        "scale": 1.16,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/tulip_vase.webp",
+        "w": 78,
+        "h": 136,
+        "bytes": 4826,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "succulent_pot",
+      "name": "奶黄盆玉露多肉",
+      "category": "tabletop_prop",
+      "stylePack": "jp_wood",
+      "roomTag": "balcony",
+      "tier": "box",
+      "tags": [
+        "绿植",
+        "多肉",
+        "窗台"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 7
+      },
+      "processing": {
+        "maxSide": 124,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.56,
+        "layer": "small",
+        "rotatable": false,
+        "sound": "ceramic",
+        "interaction": "sparkle",
+        "scale": 1.12,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/succulent_pot.webp",
+        "w": 95,
+        "h": 124,
+        "bytes": 4366,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "scented_candle",
+      "name": "琥珀玻璃香薰蜡烛",
+      "category": "lighting",
+      "stylePack": "retro_study",
+      "roomTag": "bedroom",
+      "tier": "box",
+      "tags": [
+        "香薰",
+        "烛光",
+        "发光"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet3_props.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 8
+      },
+      "processing": {
+        "maxSide": 124,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.52,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "glass",
+        "interaction": "lamp",
+        "light": {
+          "color": "rgba(255, 184, 108, 0.46)",
+          "core": "rgba(255, 232, 170, 0.7)",
+          "radius": 88
+        },
+        "scale": 1.12,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/scented_candle.webp",
+        "w": 123,
+        "h": 124,
+        "bytes": 4492,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "plush_pillow",
+      "name": "小雏菊毛绒抱枕",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "bedroom",
+      "tier": "box",
+      "tags": [
+        "抱枕",
+        "雏菊",
+        "床上"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet4_extras.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 136,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.45,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "plush",
+        "interaction": "sparkle",
+        "scale": 0.84,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/plush_pillow.webp",
+        "w": 136,
+        "h": 117,
+        "bytes": 4578,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "woven_basket",
+      "name": "藤编针织收纳篮",
+      "category": "tabletop_prop",
+      "stylePack": "jp_wood",
+      "roomTag": "living",
+      "tier": "box",
+      "tags": [
+        "藤编",
+        "收纳",
+        "杂货"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet4_extras.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 148,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.74,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "plush",
+        "interaction": "sparkle",
+        "scale": 0.9,
+        "yBias": 3,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/woven_basket.webp",
+        "w": 140,
+        "h": 148,
+        "bytes": 8616,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": [
+          "over_budget:8616>6144"
+        ]
+      }
+    },
+    {
+      "id": "ceramic_teapot",
+      "name": "奶白陶瓷茶壶组",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "living",
+      "tier": "box",
+      "tags": [
+        "茶具",
+        "热气",
+        "下午茶"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "壶把与杯把孔洞已清透",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet4_extras.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 2
+      },
+      "processing": {
+        "maxSide": 144,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.6,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "ceramic",
+        "interaction": "steam",
+        "scale": 0.88,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/ceramic_teapot.webp",
+        "w": 136,
+        "h": 144,
+        "bytes": 5266,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cork_board",
+      "name": "原木软木备忘板",
+      "category": "wall_decor",
+      "stylePack": "jp_wood",
+      "roomTag": "study",
+      "tier": "starter",
+      "tags": [
+        "墙饰",
+        "备忘板",
+        "手账"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "sheet4_extras.png",
+        "cols": 2,
+        "rows": 2,
+        "cellIndex": 3
+      },
+      "processing": {
+        "maxSide": 210,
+        "webpQuality": 84,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 3,
+        "h": 1.1,
+        "layer": "wall",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 0,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/cork_board.webp",
+        "w": 161,
+        "h": 210,
+        "bytes": 7214,
+        "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -6,9 +6,9 @@ const rootDir = resolve('.');
 const distDir = join(rootDir, 'dist');
 // 小楼离线包只包含当前入口及其依赖；显式 --profile=all 可审查整个 dist 的归档。
 const args = process.argv.slice(2);
-const profile = (args.find(arg => arg.startsWith('--profile=')) || '--profile=v4').slice(10);
-if (!['m1', 'v4', 'all'].includes(profile)) throw new Error('未知打包配置：' + profile);
-const archiveName = args.find(arg => !arg.startsWith('--')) || 'sticker-room-v4-riverside.zip';
+const profile = (args.find(arg => arg.startsWith('--profile=')) || '--profile=v5').slice(10);
+if (!['m1', 'v4', 'v5', 'all'].includes(profile)) throw new Error('未知打包配置：' + profile);
+const archiveName = args.find(arg => !arg.startsWith('--')) || (profile === 'v5' ? 'iso-home-v5-demo.zip' : 'sticker-room-v4-riverside.zip');
 if (!/^[\w-][\w.-]*\.zip$/.test(archiveName)) {
   console.error('请指定项目根目录下的 ZIP 文件名');
   process.exit(1);
@@ -54,7 +54,27 @@ const v4Entries = ['v4-content','v4-art','v4-scene','v4-ui','pig-wash','window-w
 v4Entries.push(...['vinyl_player','bear_lamp','pig_soap_dish'].map(name => 'assets/stickers/' + name + '.webp'));
 v4Entries.push(...['cream-sofa','coffee-table','wood-bookshelf','clawfoot-tub','cat-tree','ragdoll-cat','strawberry-cake','arch-mirror','neon-dessert-sign'].map(name => 'assets/hd2d/' + name + '.webp'));
 v4Entries.push(...['pano-day','pano-night','yard-ground','sakura-tree','sycamore-tree','wood-fence-flowers','errand-kiosk'].map(name => 'assets/scenery/riverside/' + name + '.webp'));
-const files = profile === 'all' ? listFiles(distDir) : m1Entries.concat(v4Entries).map(entry => join(distDir, entry));
+const registryPath = join(rootDir, 'data', 'v5-assets-registry.json');
+const v5Registry = existsSync(registryPath) ? JSON.parse(readFileSync(registryPath, 'utf8')) : { assets: [] };
+const v5Items = (v5Registry.assets || [])
+  .filter(asset => asset.status === 'approved' && asset.enabledInBuild === true)
+  .map(asset => asset.id);
+const v5Entries = [
+  'index.html',
+  'assets/v5.css',
+  'assets/xhs-bridge.js',
+  'assets/v5-sprite-meta.js',
+  'assets/v5-audio.js',
+  'assets/v5-catalog-items.js',
+  'assets/v5-catalog.js',
+  'assets/v5-model.js',
+  'assets/v5-iso-renderer.js',
+  'assets/v5-app.js',
+  ...v5Items.map(name => 'assets/v5/items/' + name + '.webp')
+];
+const files = profile === 'all'
+  ? listFiles(distDir)
+  : (profile === 'v5' ? v5Entries : m1Entries.concat(v4Entries)).map(entry => join(distDir, entry));
 for (const file of files) {
   if (!existsSync(file) || !statSync(file).isFile()) throw new Error('缺少离线资源：' + file);
 }
