@@ -23,6 +23,9 @@
     var dustMotes = [];
     var rainDrops = [];
     var bounceMap = {};
+    var fallingBoxes = {};
+    var foldingBoxes = [];
+    var catBubble = null;
 
     var camera = {
       zoom: 1,
@@ -393,6 +396,25 @@
 
       // 5. 左后墙法式阳光大窗 + 窗外四天气风景 + 立体窗台
       drawLeftWindowAndSill(c2d, state, wallTheme, cam);
+      if (state.activeRoom === 'sanctuary') {
+        // 花房的半透木格天窗沿用房间的等距投影。
+        var roof = [isoToScreen(0, 0, H, cam), isoToScreen(6, 0, H, cam),
+          isoToScreen(6, 6, H, cam), isoToScreen(0, 6, H, cam)];
+        drawPoly(c2d, roof);
+        c2d.fillStyle = state.mood === 'rain' ? 'rgba(149,175,178,0.42)' : 'rgba(250,228,175,0.43)';
+        c2d.fill();
+        c2d.strokeStyle = '#b19c7a';
+        c2d.lineWidth = 3;
+        c2d.stroke();
+        for (var beam = 2; beam < 6; beam += 2) {
+          var near = isoToScreen(beam, 0, H, cam);
+          var far = isoToScreen(beam, 6, H, cam);
+          c2d.beginPath();
+          c2d.moveTo(near.x, near.y);
+          c2d.lineTo(far.x, far.y);
+          c2d.stroke();
+        }
+      }
     }
 
     function drawWallWainscoting(c2d, side, wallTheme, cam) {
@@ -442,8 +464,9 @@
     }
 
     function drawLeftWindowAndSill(c2d, state, wallTheme, cam) {
-      var y0 = 4.2;
-      var y1 = 10.8;
+      var wide = state.activeRoom === 'living';
+      var y0 = wide ? 3.1 : 4.2;
+      var y1 = wide ? 12.1 : 10.8;
       var z0 = 1.28;
       var z1 = 3.25;
 
@@ -574,12 +597,13 @@
       c2d.restore();
 
       // 立体原木窗台板（真实对应 room_windowsill: gx=0..1, gy=4..11, z=1.24）
-      var sZ = 1.24;
+      var sill = getModel().getAllSurfaces(state).find(function (surface) { return surface.uid === 'room_windowsill'; });
+      var sZ = sill.z;
       var sThick = 0.12;
-      var sx0 = 0;
-      var sx1 = 1.05;
-      var sy0 = 4;
-      var sy1 = 11;
+      var sx0 = sill.x;
+      var sx1 = sill.x + sill.w;
+      var sy0 = sill.y;
+      var sy1 = sill.y + sill.d;
 
       var st0 = isoToScreen(sx0, sy0, sZ, cam);
       var st1 = isoToScreen(sx1, sy0, sZ, cam);
@@ -615,11 +639,8 @@
       c2d.stroke();
     }
 
-    // 墙面相册透视绘制（用仿射矩阵精确贴合左后墙或右后墙平面）
-    function drawWallPhotoItem(c2d, item, state, cam) {
-      var dataUrl = state.customPhotos && state.customPhotos[item.photoId];
-      if (!dataUrl) return;
-      var img = ensurePhotoImage(item.photoId, dataUrl);
+    // 照片和便签沿同一套墙面坐标绘制。
+    function transformWall(c2d, item, cam, frameW, frameH) {
       var isRight = (item.rot % 2) === 1;
       var model = getModel();
       var dims = model.getEffectiveDims(item);
@@ -637,9 +658,6 @@
         pBL = isoToScreen(item.x, 0.05, item.z, cam);
       }
 
-      var frameW = 100;
-      var frameH = 114;
-      c2d.save();
       c2d.transform(
         (pTR.x - pTL.x) / frameW,
         (pTR.y - pTL.y) / frameW,
@@ -648,6 +666,17 @@
         pTL.x,
         pTL.y
       );
+    }
+
+    // 墙面相册透视绘制（用仿射矩阵精确贴合左后墙或右后墙平面）
+    function drawWallPhotoItem(c2d, item, state, cam) {
+      var dataUrl = state.customPhotos && state.customPhotos[item.photoId];
+      if (!dataUrl) return;
+      var img = ensurePhotoImage(item.photoId, dataUrl);
+      var frameW = 100;
+      var frameH = 114;
+      c2d.save();
+      transformWall(c2d, item, cam, frameW, frameH);
       // 拍立得阴影 & 外框
       c2d.fillStyle = 'rgba(70, 50, 35, 0.18)';
       c2d.fillRect(4, 5, frameW, frameH);
@@ -811,7 +840,8 @@
         return;
       }
 
-      var img = sprites[item.catalogId];
+      var openBox = item.catalogId === 'cardboard_box' && item.opened === true;
+      var img = openBox && sprites.cardboard_box_open ? sprites.cardboard_box_open : sprites[item.catalogId];
       if (!img) return;
 
       var opts = options || {};
@@ -836,8 +866,14 @@
       var centerX = (pLeft.x + pRight.x) * 0.5;
       var bottomY = pFront.y + (meta.yBias || 0) * cam.zoom;
 
-      var bounce = computeBounceScale(item.uid);
+      var bounce = opts.floating ? { sx: 1, sy: 1, lift: 0 } : computeBounceScale(item.uid);
       var extraLift = (opts.liftPx || 0) + bounce.lift * cam.zoom;
+      var landing = !opts.hideBadge && fallingBoxes[item.uid];
+      if (landing) {
+        var fall = (performance.now() - landing) / 280;
+        if (fall >= 1) delete fallingBoxes[item.uid];
+        else extraLift += 1.2 * cat.UNIT_Z * cam.zoom * (1 - fall * fall);
+      }
 
       // 小橘猫轻微呼吸起伏
       var catBreathX = 1;
@@ -850,7 +886,7 @@
 
       c2d.save();
       c2d.translate(centerX, bottomY - extraLift);
-      c2d.scale((item.rot % 2 === 1 ? -1 : 1) * bounce.sx * catBreathX, bounce.sy * catBreathY);
+      c2d.scale((item.rot % 2 === 1 ? -1 : 1) * bounce.sx * catBreathX, bounce.sy * catBreathY * (opts.fold || 1));
       if (opts.alpha !== undefined) {
         c2d.globalAlpha = opts.alpha;
       }
@@ -861,8 +897,46 @@
         c2d.shadowBlur = 14 * cam.zoom;
       }
 
+      // 开过的箱子保留敞开的箱口，里面还有物品时用跳动的金光提示可以继续取出。
+      if (openBox && item.boxItems && item.boxItems.length) {
+        var shine = c2d.createRadialGradient(0, -drawH, 0, 0, -drawH, drawW * 0.54);
+        shine.addColorStop(0, 'rgba(255,225,139,' + (0.66 + Math.sin(elapsed * 4) * 0.13) + ')');
+        shine.addColorStop(1, 'rgba(255,221,135,0)');
+        c2d.fillStyle = shine;
+        c2d.fillRect(-drawW * 0.56, -drawH - drawW * 0.55, drawW * 1.12, drawW * 1.1);
+      }
       c2d.drawImage(img, -drawW * 0.5, -drawH, drawW, drawH);
+      if (openBox && item.boxItems && item.boxItems.length) {
+        for (var spark = 0; spark < 5; spark += 1) {
+          var phase = (elapsed * 0.7 + spark / 5) % 1;
+          var radius = drawW * (0.014 + Math.sin(phase * Math.PI) * 0.014);
+          var sparkleX = (spark - 2) * drawW * 0.13 + Math.sin(elapsed * 2 + spark) * drawW * 0.06;
+          var sparkleY = -drawH - phase * drawW * 0.36;
+          c2d.fillStyle = 'rgba(255,236,171,' + Math.sin(phase * Math.PI) + ')';
+          drawPoly(c2d, [[sparkleX - radius, sparkleY], [sparkleX, sparkleY - radius * 1.7],
+            [sparkleX + radius, sparkleY], [sparkleX, sparkleY + radius * 1.7]]);
+          c2d.fill();
+        }
+      }
       c2d.restore();
+      if (item.catalogId === 'cork_board' && state.notes) {
+        var colors = { cream: '#f7e3be', peach: '#efb8a6', sage: '#d0d7ac', yellow: '#f5db87' };
+        var notes = state.notes.filter(function (note) { return note.room === state.activeRoom; }).slice(-3);
+        c2d.save();
+        transformWall(c2d, item, cam, 100, 100);
+        notes.forEach(function (note, index) {
+          var x = 16 + index * 23;
+          var y = 28 + index % 2 * 12;
+          c2d.fillStyle = colors[note.color];
+          c2d.fillRect(x, y, 21, 25);
+          c2d.fillStyle = '#775642';
+          c2d.fillRect(x + 9, y - 1, 2, 2);
+          c2d.font = '4px sans-serif';
+          var text = Array.from(note.text).slice(0, 20);
+          for (var row = 0; row < 4; row += 1) c2d.fillText(text.slice(row * 5, row * 5 + 5).join(''), x + 1, y + 7 + row * 4, 19);
+        });
+        c2d.restore();
+      }
 
       // 搬家快递箱顶部的剩余件数小徽章
       if (item.catalogId === 'cardboard_box' && Array.isArray(item.boxItems) && item.boxItems.length > 0 && !opts.hideBadge) {
@@ -914,12 +988,24 @@
       var y = preview.y;
       var z = preview.z;
 
-      var pts = [
-        isoToScreen(x, y, z, cam),
-        isoToScreen(x + dims.w, y, z, cam),
-        isoToScreen(x + dims.w, y + dims.d, z, cam),
-        isoToScreen(x, y + dims.d, z, cam)
-      ];
+      var pts;
+      if (preview.supportUid === 'wall_left' || preview.supportUid === 'wall_right') {
+        var wallX = preview.rot ? dims.w : 0;
+        var wallY = preview.rot ? 0 : dims.d;
+        pts = [
+          isoToScreen(x, y, z, cam),
+          isoToScreen(x + wallX, y + wallY, z, cam),
+          isoToScreen(x + wallX, y + wallY, z + dims.h, cam),
+          isoToScreen(x, y, z + dims.h, cam)
+        ];
+      } else {
+        pts = [
+          isoToScreen(x, y, z, cam),
+          isoToScreen(x + dims.w, y, z, cam),
+          isoToScreen(x + dims.w, y + dims.d, z, cam),
+          isoToScreen(x, y + dims.d, z, cam)
+        ];
+      }
       drawPoly(c2d, pts);
       c2d.fillStyle = preview.ok ? 'rgba(130, 198, 152, 0.36)' : 'rgba(232, 116, 108, 0.38)';
       c2d.fill();
@@ -1096,11 +1182,15 @@
       var walls = [];
       var solids = [];
       var model = getModel();
-      var dragUid = (!hideGuides && viewState.dragPreview) ? viewState.dragPreview.uid : null;
+      var drag = hideGuides ? null : viewState.dragPreview;
+      var moving = [];
 
       for (var i = 0; i < state.items.length; i += 1) {
         var it = state.items[i];
-        if (dragUid && it.uid === dragUid) continue;
+        if (drag && drag.movingUids && drag.movingUids[it.uid]) {
+          moving.push(it);
+          continue;
+        }
         var meta = model.getItemMeta(it.catalogId);
         if (!meta) continue;
         if (meta.layer === 'rug') rugs.push(it);
@@ -1122,11 +1212,6 @@
         });
       }
 
-      // 若正在拖拽，绘制落点高亮框并把拖拽中的精灵合并进排序或浮在顶层
-      if (!hideGuides && viewState.dragPreview) {
-        drawPlacementFootprint(c2d, viewState.dragPreview, cam);
-      }
-
       var sortedSolids = topoSortItems(solids);
       for (var s = 0; s < sortedSolids.length; s += 1) {
         drawItemSprite(c2d, sortedSolids[s], state, cam, {
@@ -1135,8 +1220,22 @@
         });
       }
 
-      if (!hideGuides && viewState.dragPreview) {
-        var dp = viewState.dragPreview;
+      if (drag && drag.movingUids) {
+        // 底框显示松手后的格子，家具和上面的摆件则始终跟着手指移动。
+        drawPlacementFootprint(c2d, drag.placement, cam);
+        c2d.save();
+        c2d.translate(drag.offsetX, drag.offsetY);
+        var movingSorted = topoSortItems(moving);
+        for (var m = 0; m < movingSorted.length; m += 1) {
+          drawItemSprite(c2d, movingSorted[m], state, cam, {
+            floating: true,
+            alpha: drag.placement && drag.placement.ok ? 0.94 : 0.72
+          });
+        }
+        c2d.restore();
+      } else if (drag) {
+        var dp = drag;
+        drawPlacementFootprint(c2d, dp, cam);
         var ghostItem = {
           uid: dp.uid || 'ghost',
           catalogId: dp.catalogId,
@@ -1159,6 +1258,37 @@
 
       drawAtmosphereAndLights(c2d, state, cam, cssW, cssH);
       if (!hideGuides) {
+        foldingBoxes = foldingBoxes.filter(function (entry) {
+          var progress = (performance.now() - entry.start) / 240;
+          if (progress >= 1) return false;
+          if (entry.room === state.activeRoom) drawItemSprite(c2d, entry.box, state, cam, { fold: 1 - progress, alpha: 1 - progress, hideBadge: true });
+          return true;
+        });
+        if (catBubble) {
+          var catItem = getModel().findItemByUid(state, catBubble.uid);
+          var life = (catBubble.until - performance.now()) / 1000;
+          if (!catItem || life <= 0) catBubble = null;
+          else {
+            var anchor = isoToScreen(catItem.x + 1, catItem.y + 1, catItem.z + 1.1, cam);
+            c2d.save();
+            c2d.globalAlpha = Math.min(life * 2, 1);
+            c2d.font = '12px sans-serif';
+            var width = c2d.measureText(catBubble.line).width + 20;
+            var left = Math.max(7, Math.min(cssW - width - 7, anchor.x - width / 2));
+            var top = anchor.y - 27;
+            roundRectPath(c2d, left, top, width, 24, 10);
+            c2d.fillStyle = 'rgba(255,250,243,0.94)';
+            c2d.fill();
+            c2d.strokeStyle = '#dfcbb2';
+            c2d.lineWidth = 1;
+            c2d.stroke();
+            drawPoly(c2d, [[anchor.x - 4, top + 23], [anchor.x + 4, top + 23], [anchor.x, top + 29]]);
+            c2d.fill();
+            c2d.fillStyle = '#4f3d2e';
+            c2d.fillText(catBubble.line, left + 10, top + 16);
+            c2d.restore();
+          }
+        }
         updateAndDrawParticles(c2d, 0.016, cam);
       }
     }
@@ -1246,7 +1376,7 @@
           continue;
         }
 
-        var img = sprites[item.catalogId];
+        var img = item.catalogId === 'cardboard_box' && item.opened && sprites.cardboard_box_open ? sprites.cardboard_box_open : sprites[item.catalogId];
         if (!img) continue;
         var pLeft = isoToScreen(item.x, item.y + dims.d, item.z, cam);
         var pRight = isoToScreen(item.x + dims.w, item.y, item.z, cam);
@@ -1330,6 +1460,60 @@
       setState: function (st) { viewState.appState = st; },
       setSelectedUid: function (uid) { viewState.selectedUid = uid; },
       setDragPreview: function (preview) { viewState.dragPreview = preview; },
+      setCatBubble: function (line, uid) { catBubble = line ? { line: Array.from(line).slice(0, 18).join(''), uid: uid, until: performance.now() + 4500 } : null; },
+      dropBox: function (uid) { fallingBoxes[uid] = performance.now(); setTimeout(function () { triggerBounce(uid); }, 275); },
+      foldBox: function (box, room) {
+        foldingBoxes.push({ box: box, room: room, start: performance.now() });
+        if (room !== viewState.appState.activeRoom) return;
+        spawnParticles('confetti', box.x + 1, box.y + 1, 1);
+      },
+      renderMoment: function (state) {
+        var off = document.createElement('canvas');
+        off.width = off.height = 180;
+        var ctx = off.getContext('2d');
+        ctx.fillStyle = '#fffaed';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(7, 7, 166, 148);
+        ctx.clip();
+        renderSceneToContext(ctx, 180, 155, state, { zoom: 0.278, originX: 90, originY: 64 }, true);
+        ctx.restore();
+        ctx.fillStyle = '#594431';
+        ctx.font = '10px sans-serif';
+        ctx.fillText(state.roomName, 8, 169, 165);
+        for (var quality = 0.72; quality >= 0.27; quality -= 0.09) {
+          var image = off.toDataURL('image/jpeg', quality);
+          if (image.length <= 10940) return image;
+        }
+        return '';
+      },
+      renderTour: function (state) {
+        var ids = Object.keys(state.rooms).filter(function (id) { return state.rooms[id].unlocked; });
+        var off = document.createElement('canvas');
+        off.width = 480;
+        off.height = 110 + 365 * ids.length;
+        var ctx = off.getContext('2d');
+        ctx.fillStyle = '#f7eddc';
+        ctx.fillRect(0, 0, off.width, off.height);
+        ctx.fillStyle = '#594431';
+        ctx.font = '26px sans-serif';
+        ctx.fillText('掌心微缩家 · 房间巡游', 24, 57);
+        ids.forEach(function (id, index) {
+          var room = Object.assign({}, state, state.rooms[id], { activeRoom: id });
+          ctx.save();
+          ctx.translate(0, 82 + index * 365);
+          ctx.beginPath();
+          ctx.rect(19, 0, 442, 309);
+          ctx.clip();
+          renderSceneToContext(ctx, 480, 309, room, { zoom: 0.73, originX: 240, originY: 102 }, true);
+          ctx.restore();
+          ctx.fillStyle = '#594431';
+          ctx.font = '18px sans-serif';
+          ctx.fillText(room.roomName, 24, 420 + index * 365);
+        });
+        return off.toDataURL('image/jpeg', 0.82);
+      },
       getCamera: function () { return camera; },
       setCamera: function (next) {
         if (typeof next.zoom === 'number') camera.zoom = Math.max(0.75, Math.min(2.2, next.zoom));

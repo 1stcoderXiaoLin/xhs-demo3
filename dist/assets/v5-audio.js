@@ -9,6 +9,9 @@
   var rainNodes = null;
   var vinylTimer = null;
   var vinylStep = 0;
+  var rainWanted = false;
+  var vinylWanted = false;
+  var lastTape = -Infinity;
 
   function safeContextCall(method) {
     if (!ctx) return;
@@ -23,7 +26,7 @@
   }
 
   function ensureContext() {
-    if (muted) return null;
+    if (muted || document.hidden) return null;
     if (!ctx) {
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
@@ -166,9 +169,13 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       stopRain();
+      stopVinyl();
       if (ctx && ctx.state === 'running') {
         safeContextCall('suspend');
       }
+    } else {
+      if (rainWanted) startRain();
+      if (vinylWanted) startVinyl();
     }
   });
 
@@ -218,6 +225,77 @@
       playNoise(1500, 3400, 2.2, 0.13, 0.12);
       playTone(420, 660, 0.11, 'sine', 0.07, 0.04);
     },
+    doorbellDingDong: function () {
+      [784, 659].forEach(function (frequency, index) {
+        [1, 2.76, 5.4].forEach(function (ratio, partial) {
+          playTone(frequency * ratio, frequency * ratio, 0.72 - partial * 0.18, 'sine', 0.12 / (partial + 1), index * 0.22);
+        });
+      });
+      playNoise(5900, 3100, 2.5, 0.025, 0.03);
+    },
+    doorLatch: function () {
+      playNoise(1800, 930, 3, 0.055, 0.11);
+      playTone(110, 65, 0.1, 'triangle', 0.14, 0.14);
+    },
+    cardboardDrop: function () {
+      playTone(135, 72, 0.14, 'triangle', 0.2);
+      playNoise(1650, 510, 1.2, 0.06, 0.18);
+      playTone(104, 79, 0.08, 'sine', 0.035, 0.045);
+    },
+    tapeRipStep: function (speed) {
+      if (speed <= 0 || document.hidden || muted) return;
+      var rate = Math.min(1, speed);
+      var now = performance.now();
+      if (now - lastTape < 90 - 75 * rate) return;
+      lastTape = now;
+      playNoise(1800 + rate * 3400, 1250 + rate * 1800, 3.2, 0.04, 0.025 + rate * 0.13);
+    },
+    boxLidPop: function () {
+      playNoise(420, 1400, 1.2, 0.16, 0.12);
+      playTone(900, 740, 0.06, 'triangle', 0.08, 0.035);
+    },
+    itemReveal: function () {
+      playTone(1090, 1090, 0.22, 'sine', 0.075);
+      playTone(2210, 2100, 0.18, 'sine', 0.033, 0.025);
+    },
+    foilTear: function () {
+      playNoise(7800, 3200, 2.5, 0.18, 0.16);
+      playTone(2210, 1890, 0.09, 'triangle', 0.035);
+    },
+    catPurrSpa: function () {
+      var context = ensureContext();
+      if (!context) return;
+      var now = context.currentTime;
+      var src = context.createBufferSource();
+      var filter = context.createBiquadFilter();
+      var modulation = context.createOscillator();
+      var depth = context.createGain();
+      var gain = context.createGain();
+      src.buffer = getNoiseBuffer(context);
+      filter.type = 'lowpass';
+      filter.frequency.value = 235;
+      modulation.frequency.value = 26;
+      depth.gain.value = 0.07;
+      gain.gain.value = 0.08;
+      gain.gain.setTargetAtTime(0.0001, now + 0.1, 0.1);
+      src.connect(filter);
+      modulation.connect(depth);
+      depth.connect(gain.gain);
+      filter.connect(gain);
+      gain.connect(context.destination);
+      src.onended = function () { src.disconnect(); filter.disconnect(); modulation.disconnect(); depth.disconnect(); gain.disconnect(); };
+      modulation.start();
+      src.start();
+      modulation.stop(now + 0.48);
+      src.stop(now + 0.48);
+    },
+    windowWipe: function (speed) {
+      playNoise(2400, 1750, 1.4, 0.07, Math.min(0.1, 0.025 + speed * 0.03));
+    },
+    coffeePour: function () {
+      playNoise(1600, 500, 1.8, 0.3, 0.12);
+      playNoise(970, 590, 4, 0.16, 0.055);
+    },
     boxComplete: function () {
       playTone(523.25, 523.25, 0.16, 'sine', 0.08, 0);
       playTone(659.25, 659.25, 0.16, 'sine', 0.08, 0.08);
@@ -240,6 +318,7 @@
       playTone(940, 620, 0.045, 'triangle', 0.06, 0.02);
     },
     setRainAmbient: function (on) {
+      rainWanted = !!on;
       if (on && !muted) {
         startRain();
       } else {
@@ -247,6 +326,7 @@
       }
     },
     setVinylPlaying: function (on) {
+      vinylWanted = !!on;
       if (on && !muted) {
         startVinyl();
       } else {

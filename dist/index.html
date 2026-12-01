@@ -23,25 +23,42 @@
           <p id="room-sub">待拆快递 12 件 · 点击纸箱拆包</p>
         </div>
         <div class="top-actions">
-          <button type="button" class="icon-pill" id="btn-sound" aria-pressed="true">声</button>
-          <button type="button" class="icon-pill" id="btn-pure">纯享</button>
+          <span class="icon-pill" id="star-balance" aria-label="心动星余额"></span>
+          <button type="button" class="icon-pill" id="home-more">更多</button>
+          <button type="button" class="icon-pill" id="btn-sound" hidden aria-pressed="true">声</button>
+          <button type="button" class="icon-pill" id="btn-pure" hidden>纯享</button>
         </div>
       </div>
-      <div class="mood-row" role="group" aria-label="窗外天气光线">
+      <div hidden class="mood-row" role="group" aria-label="窗外天气光线">
         <button type="button" class="mood-btn active" data-mood="afternoon">午后</button>
         <button type="button" class="mood-btn" data-mood="sunset">黄昏</button>
         <button type="button" class="mood-btn" data-mood="rain">雨夜</button>
         <button type="button" class="mood-btn" data-mood="night">深夜</button>
       </div>
+      <div class="home-actions" id="home-actions"></div>
     </header>
 
     <div class="toast" id="toast" role="status" hidden></div>
+
+    <section class="unpack-tray" id="unpack-tray" aria-label="待摆物品" hidden>
+      <div class="unpack-item" id="unpack-item">
+        <img id="unpack-image" alt="" draggable="false">
+        <div class="unpack-label">
+          <strong id="unpack-name" aria-live="polite"></strong>
+          <span id="unpack-details">拖进房间摆放</span>
+          <em id="unpack-note"></em>
+        </div>
+      </div>
+      <button type="button" class="unpack-auto" id="unpack-auto">帮我摆好</button>
+    </section>
+    <img class="unpack-ghost" id="unpack-ghost" alt="" draggable="false" hidden>
 
     <div class="selection-bar" id="selection-bar" hidden>
       <span class="sel-name" id="sel-name"></span>
       <button type="button" class="sel-btn" id="sel-rotate">转向</button>
       <button type="button" class="sel-btn" id="sel-toggle" hidden>开灯</button>
       <button type="button" class="sel-btn" id="sel-pack">收起</button>
+      <button type="button" class="sel-btn" id="sel-daily" hidden>做日常</button>
       <button type="button" class="sel-btn done" id="sel-done">完成</button>
     </div>
 
@@ -79,6 +96,13 @@
     </div>
 
     <input type="file" id="photo-file-input" accept="image/*" hidden>
+    <section id="unpack-closeup" class="closeup" role="dialog" aria-modal="true" aria-label="手动拆箱" hidden>
+      <div class="closeup-scene">
+        <button type="button" class="pill-btn closeup-close" aria-label="关闭拆箱">返回小屋</button>
+        <canvas width="360" height="268" tabindex="0" aria-label="从胶带左端向右撕开，也可按回车"></canvas>
+        <p class="closeup-caption"></p>
+      </div>
+    </section>
 
     <div class="startup" id="startup">
       <div class="startup-box">
@@ -96,6 +120,8 @@
   <script defer src="./assets/v5-catalog.js"></script>
   <script defer src="./assets/v5-model.js"></script>
   <script defer src="./assets/v5-iso-renderer.js"></script>
+  <script defer src="./assets/v5-closeup.js"></script>
+  <script defer src="./assets/v5-dailies.js"></script>
   <script defer src="./assets/v5-app.js"></script>
 </body>
 </html>

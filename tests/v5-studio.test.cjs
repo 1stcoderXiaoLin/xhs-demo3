@@ -35,7 +35,8 @@ test('asset studio API end-to-end: registry, art-bible, update, reprocess, impor
     const regRes = await fetch(baseUrl + '/api/registry');
     assert.equal(regRes.status, 200);
     const regData = await regRes.json();
-    assert.equal(regData.summary.total, 21);
+    assert.equal(regData.summary.total, regData.registry.assets.length);
+    assert.ok(regData.summary.total >= 21);
     assert.equal(regData.registry.categories.length, 8);
     assert.ok(regData.summary.approvedBytes > 100000);
 

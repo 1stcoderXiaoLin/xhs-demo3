@@ -800,7 +800,7 @@
         "w": 120,
         "h": 124,
         "bytes": 4474,
-        "processedAt": "2026-11-30T19:14:40",
+        "processedAt": "2026-11-30T23:57:49",
         "warnings": []
       }
     },
@@ -1250,6 +1250,1302 @@
         "h": 210,
         "bytes": 7214,
         "processedAt": "2026-11-30T19:11:05",
+        "warnings": []
+      }
+    },
+    {
+      "id": "unpack_base",
+      "name": "拆箱特写底盒",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 7
+      },
+      "processing": {
+        "maxSide": 306,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/unpack_base.webp",
+        "w": 305,
+        "h": 262,
+        "bytes": 4852,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cat_belly",
+      "name": "翻肚皮小橘猫",
+      "category": "companion_pet",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "single",
+        "file": "v51_cat.png"
+      },
+      "processing": {
+        "maxSide": 380,
+        "webpQuality": 77,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/cat_belly.webp",
+        "w": 227,
+        "h": 380,
+        "bytes": 14522,
+        "processedAt": "2026-11-30T23:23:31",
+        "warnings": []
+      }
+    },
+    {
+      "id": "arch_mirror",
+      "name": "法式拱形全身镜",
+      "category": "medium_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 250,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 1,
+        "h": 2.4,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/arch_mirror.webp",
+        "w": 177,
+        "h": 242,
+        "bytes": 4922,
+        "processedAt": "2026-11-30T23:19:43",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cream_vanity",
+      "name": "奶油梳妆台",
+      "category": "large_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 2
+      },
+      "processing": {
+        "maxSide": 238,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 4,
+        "d": 2,
+        "h": 1.8,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [
+          {
+            "id": "top",
+            "label": "台面",
+            "ox": 0,
+            "oy": 0,
+            "w": 4,
+            "d": 2,
+            "zOffset": 1.8
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/cream_vanity.webp",
+        "w": 196,
+        "h": 238,
+        "bytes": 7388,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "oak_side_table",
+      "name": "原木边几",
+      "category": "medium_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 3
+      },
+      "processing": {
+        "maxSide": 206,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.8,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [
+          {
+            "id": "top",
+            "label": "台面",
+            "ox": 0,
+            "oy": 0,
+            "w": 2,
+            "d": 2,
+            "zOffset": 0.8
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/oak_side_table.webp",
+        "w": 181,
+        "h": 206,
+        "bytes": 6538,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "pleated_lamp",
+      "name": "落地百褶台灯",
+      "category": "lighting",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 3
+      },
+      "processing": {
+        "maxSide": 140,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 2.2,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [],
+        "interaction": "lamp",
+        "light": {
+          "color": "#ffbd71",
+          "radius": 3.5,
+          "intensity": 0.6
+        }
+      },
+      "output": {
+        "src": "./assets/v5/items/pleated_lamp.webp",
+        "w": 70,
+        "h": 140,
+        "bytes": 4080,
+        "processedAt": "2026-11-30T23:19:43",
+        "warnings": []
+      }
+    },
+    {
+      "id": "round_dining",
+      "name": "法式小圆餐桌",
+      "category": "large_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 4
+      },
+      "processing": {
+        "maxSide": 235,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 4,
+        "d": 4,
+        "h": 1.1,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [
+          {
+            "id": "top",
+            "label": "台面",
+            "ox": 0,
+            "oy": 0,
+            "w": 4,
+            "d": 4,
+            "zOffset": 1.1
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/round_dining.webp",
+        "w": 235,
+        "h": 228,
+        "bytes": 8812,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "round_rug",
+      "name": "圆绒地毯",
+      "category": "rug_floor",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 5
+      },
+      "processing": {
+        "maxSide": 238,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 4,
+        "d": 4,
+        "h": 0.05,
+        "layer": "rug",
+        "rotatable": true,
+        "sound": "plush",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [
+          {
+            "id": "rug",
+            "label": "地毯",
+            "ox": 0,
+            "oy": 0,
+            "w": 4,
+            "d": 4,
+            "zOffset": 0.03
+          }
+        ]
+      },
+      "output": {
+        "src": "./assets/v5/items/round_rug.webp",
+        "w": 238,
+        "h": 133,
+        "bytes": 9954,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "oil_frame",
+      "name": "法式油画框",
+      "category": "wall_decor",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 195,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 2,
+        "h": 1.3,
+        "layer": "wall",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/oil_frame.webp",
+        "w": 160,
+        "h": 195,
+        "bytes": 7772,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "vintage_clock",
+      "name": "复古小挂钟",
+      "category": "wall_decor",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 170,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.9,
+        "layer": "wall",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/vintage_clock.webp",
+        "w": 138,
+        "h": 170,
+        "bytes": 6732,
+        "processedAt": "2026-12-01T08:56:20",
+        "warnings": []
+      }
+    },
+    {
+      "id": "bubble_tub",
+      "name": "猫脚泡泡浴缸",
+      "category": "large_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "sr",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 8
+      },
+      "processing": {
+        "maxSide": 310,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 4,
+        "d": 3,
+        "h": 1.3,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/bubble_tub.webp",
+        "w": 247,
+        "h": 195,
+        "bytes": 7940,
+        "processedAt": "2026-11-30T23:19:43",
+        "warnings": []
+      }
+    },
+    {
+      "id": "fiddle_fig",
+      "name": "琴叶榕",
+      "category": "medium_furniture",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 9
+      },
+      "processing": {
+        "maxSide": 222,
+        "webpQuality": 75,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 2.1,
+        "layer": "floor",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/fiddle_fig.webp",
+        "w": 163,
+        "h": 222,
+        "bytes": 10662,
+        "processedAt": "2026-11-30T23:23:48",
+        "warnings": []
+      }
+    },
+    {
+      "id": "monstera_pot",
+      "name": "龟背竹盆栽",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 10
+      },
+      "processing": {
+        "maxSide": 108,
+        "webpQuality": 70,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.9,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/monstera_pot.webp",
+        "w": 95,
+        "h": 108,
+        "bytes": 5882,
+        "processedAt": "2026-11-30T23:25:29",
+        "warnings": []
+      }
+    },
+    {
+      "id": "fish_bowl",
+      "name": "玻璃金鱼缸",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 11
+      },
+      "processing": {
+        "maxSide": 125,
+        "webpQuality": 75,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.9,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "glass",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/fish_bowl.webp",
+        "w": 125,
+        "h": 121,
+        "bytes": 4994,
+        "processedAt": "2026-11-30T23:23:51",
+        "warnings": []
+      }
+    },
+    {
+      "id": "mushroom_lamp",
+      "name": "奶油蘑菇灯",
+      "category": "lighting",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 12
+      },
+      "processing": {
+        "maxSide": 140,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.9,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [],
+        "interaction": "lamp",
+        "light": {
+          "color": "#ffbd71",
+          "radius": 3.5,
+          "intensity": 0.6
+        }
+      },
+      "output": {
+        "src": "./assets/v5/items/mushroom_lamp.webp",
+        "w": 125,
+        "h": 140,
+        "bytes": 5600,
+        "processedAt": "2026-11-30T23:19:43",
+        "warnings": []
+      }
+    },
+    {
+      "id": "ragdoll_cat",
+      "name": "打盹布偶猫",
+      "category": "companion_pet",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "sr",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 13
+      },
+      "processing": {
+        "maxSide": 170,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 2,
+        "d": 2,
+        "h": 0.7,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "cat",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": [],
+        "interaction": "cat"
+      },
+      "output": {
+        "src": "./assets/v5/items/ragdoll_cat.webp",
+        "w": 170,
+        "h": 117,
+        "bytes": 6746,
+        "processedAt": "2026-11-30T23:19:43",
+        "warnings": []
+      }
+    },
+    {
+      "id": "blind_pink",
+      "name": "蜜桃盲袋",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 14
+      },
+      "processing": {
+        "maxSide": 240,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/blind_pink.webp",
+        "w": 187,
+        "h": 230,
+        "bytes": 7310,
+        "processedAt": "2026-11-30T23:23:31",
+        "warnings": []
+      }
+    },
+    {
+      "id": "blind_gold",
+      "name": "琥珀盲袋",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 15
+      },
+      "processing": {
+        "maxSide": 240,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/blind_gold.webp",
+        "w": 188,
+        "h": 231,
+        "bytes": 7880,
+        "processedAt": "2026-11-30T23:23:31",
+        "warnings": []
+      }
+    },
+    {
+      "id": "watering_can",
+      "name": "琥珀水壶",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 16
+      },
+      "processing": {
+        "maxSide": 125,
+        "webpQuality": 75,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.7,
+        "layer": "small",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/watering_can.webp",
+        "w": 125,
+        "h": 98,
+        "bytes": 5206,
+        "processedAt": "2026-11-30T23:23:51",
+        "warnings": []
+      }
+    },
+    {
+      "id": "latte_top",
+      "name": "拿铁俯视特写",
+      "category": "tabletop_prop",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_furniture_sheet.png",
+        "cols": 6,
+        "rows": 3,
+        "cellIndex": 17
+      },
+      "processing": {
+        "maxSide": 240,
+        "webpQuality": 80,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/latte_top.webp",
+        "w": 233,
+        "h": 197,
+        "bytes": 5862,
+        "processedAt": "2026-11-30T23:23:31",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cat_belly_happy",
+      "name": "开心小橘猫",
+      "category": "companion_pet",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "已核对去背、输出尺寸与体积，素材与场景一同验证。",
+      "promptUsed": "",
+      "source": {
+        "kind": "single",
+        "file": "v51_cat_happy.png"
+      },
+      "processing": {
+        "maxSide": 350,
+        "webpQuality": 75,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/cat_belly_happy.webp",
+        "w": 209,
+        "h": 350,
+        "bytes": 12262,
+        "processedAt": "2026-11-30T23:25:23",
+        "warnings": []
+      }
+    },
+    {
+      "id": "porch_door_closed",
+      "name": "第一视角关门",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "第一视角门廊，核对去背及透视衔接。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_porch_first_person.png",
+        "cols": 2,
+        "rows": 1,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 350,
+        "webpQuality": 73,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/porch_door_closed.webp",
+        "w": 350,
+        "h": 349,
+        "bytes": 15372,
+        "processedAt": "2026-11-30T23:34:54",
+        "warnings": []
+      }
+    },
+    {
+      "id": "porch_door_open",
+      "name": "第一视角开门",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "第一视角门廊，核对去背及透视衔接。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_porch_first_person.png",
+        "cols": 2,
+        "rows": 1,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 350,
+        "webpQuality": 73,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/porch_door_open.webp",
+        "w": 350,
+        "h": 349,
+        "bytes": 18798,
+        "processedAt": "2026-11-30T23:34:54",
+        "warnings": []
+      }
+    },
+    {
+      "id": "vista_city",
+      "name": "城市天际线",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "三种门外远景，保留远近层次与离线体积预算。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_vistas.png",
+        "cols": 3,
+        "rows": 1,
+        "cellIndex": 0
+      },
+      "processing": {
+        "maxSide": 235,
+        "webpQuality": 73,
+        "despillPreset": "opaque"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/vista_city.webp",
+        "w": 235,
+        "h": 235,
+        "bytes": 14724,
+        "processedAt": "2026-11-30T23:46:38",
+        "warnings": []
+      }
+    },
+    {
+      "id": "vista_stream",
+      "name": "山谷溪流",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "三种门外远景，保留远近层次与离线体积预算。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_vistas.png",
+        "cols": 3,
+        "rows": 1,
+        "cellIndex": 1
+      },
+      "processing": {
+        "maxSide": 235,
+        "webpQuality": 73,
+        "despillPreset": "opaque"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/vista_stream.webp",
+        "w": 235,
+        "h": 235,
+        "bytes": 14224,
+        "processedAt": "2026-11-30T23:46:38",
+        "warnings": []
+      }
+    },
+    {
+      "id": "vista_sakura",
+      "name": "樱花河岸",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "三种门外远景，保留远近层次与离线体积预算。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_vistas.png",
+        "cols": 3,
+        "rows": 1,
+        "cellIndex": 2
+      },
+      "processing": {
+        "maxSide": 235,
+        "webpQuality": 73,
+        "despillPreset": "opaque"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/vista_sakura.webp",
+        "w": 235,
+        "h": 235,
+        "bytes": 15028,
+        "processedAt": "2026-11-30T23:46:38",
+        "warnings": []
+      }
+    },
+    {
+      "id": "porch_parcel",
+      "name": "门槛外的快递纸箱",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "第一视角地面纸箱，透明去背并配合门槛接触阴影。",
+      "promptUsed": "",
+      "source": {
+        "kind": "single",
+        "file": "v51_porch_parcel.png"
+      },
+      "processing": {
+        "maxSide": 150,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/porch_parcel.webp",
+        "w": 150,
+        "h": 124,
+        "bytes": 3170,
+        "processedAt": "2026-11-30T23:44:21",
+        "warnings": []
+      }
+    },
+    {
+      "id": "cardboard_box_open",
+      "name": "室内敞口纸箱",
+      "category": "system_box",
+      "stylePack": "cream_french",
+      "roomTag": "any",
+      "tier": "shop",
+      "tags": [
+        "interaction_closeup"
+      ],
+      "status": "approved",
+      "enabledInBuild": true,
+      "qaNotes": "新版等距图，核验去背、锚点和体积。",
+      "promptUsed": "",
+      "source": {
+        "kind": "sheet",
+        "file": "v51_rework.png",
+        "cols": 3,
+        "rows": 3,
+        "cellIndex": 6
+      },
+      "processing": {
+        "maxSide": 177,
+        "webpQuality": 76,
+        "despillPreset": "default"
+      },
+      "gameplay": {
+        "w": 1,
+        "d": 1,
+        "h": 0.6,
+        "layer": "scene",
+        "rotatable": true,
+        "sound": "wood",
+        "scale": 1,
+        "yBias": 2,
+        "surfaces": []
+      },
+      "output": {
+        "src": "./assets/v5/items/cardboard_box_open.webp",
+        "w": 177,
+        "h": 140,
+        "bytes": 4890,
+        "processedAt": "2026-12-01T08:56:20",
         "warnings": []
       }
     }

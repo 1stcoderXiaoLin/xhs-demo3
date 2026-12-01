@@ -344,7 +344,22 @@
   }
 
   // 评论只携带小于 1.8 KB 的只读房屋快照，调用成功后容器会切到评论区。
-  async function postHomeComment(snapshot){var tool=getMiniTool();if(!tool||typeof tool.interactionOpenApi!=='function'||toClientVersion(await getBuildVersion())<9490)return {ok:false,message:'请在支持评论的小红书版本内使用'};if(new Blob([snapshot]).size>=1800)return {ok:false,message:'房屋快照超过 1.8 KB'};try{var result=await tool.interactionOpenApi({payload:{action:'post_comment',content:'来我的河堤小屋串门吧',miniToolSnapshotInfo:snapshot},saveToAlbum:false});return {ok:!!(result&&result.routed),message:result&&result.routed?'已打开评论区':'评论区暂时无法打开'};}catch(e){return {ok:false,message:'评论发送失败，请重试'};}}
+  async function postHomeComment(snapshot, content) {
+    var tool = getMiniTool();
+    if (!tool || typeof tool.interactionOpenApi !== 'function' || toClientVersion(await getBuildVersion()) < 9490) {
+      return { ok: false, message: '请在支持评论的小红书版本内使用' };
+    }
+    if (new Blob([snapshot]).size >= 1800) return { ok: false, message: '房屋快照超过 1.8 KB' };
+    try {
+      var result = await tool.interactionOpenApi({ payload: {
+        action: 'post_comment', content: content || '来我的河堤小屋串门吧', miniToolSnapshotInfo: snapshot
+      }, saveToAlbum: false });
+      var opened = !!(result && result.routed);
+      return { ok: opened, message: opened ? '已打开评论区' : '评论区暂时无法打开' };
+    } catch (error) {
+      return { ok: false, message: '评论发送失败，请重试' };
+    }
+  }
 
   window.StickerRoom.XhsBridge = {
     postHomeComment:postHomeComment,

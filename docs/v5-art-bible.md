@@ -105,3 +105,13 @@
 - **带承载面的桌/柜/几必加句**：`The top surface MUST be completely flat, empty, and clean (zero mugs, books, lamps, or clutter on top) so small props can sit on it.`
 - **地毯必加句**：`Lying completely flat in strict 2:1 isometric diamond perspective matching the floor plane.`
 - **墙饰必加句**：`Angled cleanly in the left-back 2:1 isometric wall plane facing bottom-right, with zero readable text.`
+
+---
+
+## 七、交互特写、动效分层件与全链路音效美术红线
+
+> 当开发拆箱特写、门口门廊、撸猫 SPA、擦窗与手撕盲袋等互动舞台时，**严禁跳戏为普通扁平网页弹窗**。完整动效曲线、状态机与 Foley 音效参数详见 [v5-interaction-art-spec.md](./v5-interaction-art-spec.md)。
+
+1. **视觉同源铁律**：所有特写精灵（如翻肚皮求撸小橘猫、门廊入户门组件、独立箱体与翻盖、手冲咖啡杯与铜水壶）必须使用本规范五大主色盘与奶油黏土手办渲染质感，按 `#FF00FF` 纯品红去背标准接入 `data/v5-assets-registry.json` 并经过工作台棋盘格 + 雨夜深底双查。
+2. **动态部件分离制作**：凡涉及可折叠、可剥离、可连续形变的部件（如拆箱时的**跟手卷曲胶带、左右双翼箱盖、盒内暖金溢光、纸屑微粒**，以及擦窗的**柔边水雾遮罩**），由 Canvas 2D 按等距几何与物理缓动程序化绘制，确保 60fps 跟手且无贴图撕裂。
+3. **特写资产预算控制**：单个特写弹窗级精灵最长边不超过 `380px`，单张 WebP 控制在 **≤ 20 KB**，所有特写资源合计不挤占主家具库预算，保证全库总离线 ZIP 稳在 **2 MiB** 建议线以内。

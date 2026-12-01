@@ -346,7 +346,8 @@ def sync_generated_js(registry):
             item_entry['interaction'] = gp['interaction']
         if gp.get('light'):
             item_entry['light'] = gp['light']
-        catalog_items[item_id] = item_entry
+        if gp.get('layer') != 'scene':
+            catalog_items[item_id] = item_entry
 
     meta_lines = [
         '(function (root) {',
@@ -362,6 +363,11 @@ def sync_generated_js(registry):
         '(function (root) {',
         "  'use strict';",
         '  root.IsoHome = root.IsoHome || {};',
+        '  root.IsoHome.INVENTORY_CATEGORIES = ' + json.dumps(
+            [[entry['id'], entry['label']] for entry in registry['categories'] if entry['id'] != 'system_box'],
+            ensure_ascii=False) + ';',
+        '  root.IsoHome.INVENTORY_STYLES = ' + json.dumps(
+            [[entry['id'], entry['label']] for entry in registry['stylePacks']], ensure_ascii=False) + ';',
         '  root.IsoHome.GENERATED_CATALOG = ' + json.dumps(catalog_items, ensure_ascii=False, indent=2) + ';',
         "}(typeof window !== 'undefined' ? window : globalThis));",
         '',
@@ -436,7 +442,11 @@ def main():
             preset = proc.get('despillPreset') or 'default'
 
             cell = extract_source_cell(asset, image_cache)
-            cleaned, fg_ratio = remove_magenta_bg(cell, preset)
+            # 窗外远景是整张不透明画面，保留天空和花瓣的粉色。
+            if preset == 'opaque':
+                cleaned, fg_ratio = cell.convert('RGB'), 1.0
+            else:
+                cleaned, fg_ratio = remove_magenta_bg(cell, preset)
             final_img = resize_max_side(cleaned, max_side)
 
             out_path = OUT_DIR / f'{item_id}.webp'
@@ -445,10 +455,11 @@ def main():
             fw, fh = final_img.size
 
             warnings = []
-            budget_b = int(cat_info.get('budgetBytes') or 16384)
+            # 交互特写单独使用 20 KB 预算，不占用同类家具的尺寸限制。
+            budget_b = 20000 if (asset.get('gameplay') or {}).get('layer') == 'scene' else int(cat_info.get('budgetBytes') or 16384)
             if size_b > budget_b:
                 warnings.append(f'over_budget:{size_b}>{budget_b}')
-            spill_ratio = inspect_edge_spill(final_img)
+            spill_ratio = 0 if preset == 'opaque' else inspect_edge_spill(final_img)
             if spill_ratio > 0.08:
                 warnings.append(f'edge_magenta_spill:{spill_ratio:.2f}')
             if fg_ratio < 0.05:

@@ -167,7 +167,12 @@
       id: 'moment_window',
       title: '窗台日光浴',
       desc: '把多肉或郁金香花瓶轻放在微风窗台上'
-    }
+    },
+    { id: 'moment_nap', title: '枕边小憩', desc: '床边有一只想睡午觉的小猫' },
+    { id: 'moment_vinyl', title: '雨夜听歌', desc: '雨声里还藏着一段旋律' },
+    { id: 'moment_bath', title: '泡泡与香薰', desc: '给今天留一段泡澡时间' },
+    { id: 'moment_cats', title: '贴贴午觉', desc: '两个毛团一起午睡' },
+    { id: 'moment_garden', title: '把春天搬进家', desc: '花房喜欢热带的绿色' }
   ];
 
   // 左后墙内建窗台支撑面（gx=0..1, gy=4..11, z=1.18）

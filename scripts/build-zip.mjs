@@ -69,6 +69,8 @@ const v5Entries = [
   'assets/v5-catalog.js',
   'assets/v5-model.js',
   'assets/v5-iso-renderer.js',
+  'assets/v5-closeup.js',
+  'assets/v5-dailies.js',
   'assets/v5-app.js',
   ...v5Items.map(name => 'assets/v5/items/' + name + '.webp')
 ];
