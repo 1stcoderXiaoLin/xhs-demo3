@@ -93,7 +93,7 @@
         if (progress) ctx.fillText('♥', 226, 55);
       } else if (type === 'window') {
         var weather = { afternoon: ['#aacdd3', '#f7d3ad'], sunset: ['#c996ac', '#f8bc8e'],
-          rain: ['#7e98a6', '#c5bdad'], night: ['#515675', '#8986a1'] }[mood];
+          rain: ['#7e98a6', '#c5bdad'], night: ['#515675', '#8986a1'] }[mood] || ['#aacdd3', '#f7d3ad'];
         var sky = ctx.createLinearGradient(0, 0, 0, 220);
         sky.addColorStop(0, weather[0]);
         sky.addColorStop(1, weather[1]);
